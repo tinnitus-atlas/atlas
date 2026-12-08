@@ -2,7 +2,7 @@
 # A section with enabled: false is listed but not built or run yet. Read by kgkit/hub.py and site/build_site.py.
 title: Atlas
 tagline: Open, cited maps of what is known, and not known, about understudied conditions. Checked every night.
-base_url: https://tinnitus-atlas.pages.dev
+base_url: https://tinnitus-atlas-test.pages.dev
 legacy_root: tinnitus     # this section used to be the whole site; its old addresses redirect into its section
 sections:
   - id: tinnitus
