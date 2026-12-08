@@ -1,0 +1,15 @@
+# Pull request relay: GitHub no longer starts pull_request_target workflows in public repositories unless an Actions
+# policy allows them (enforced from 2 December 2026). This plain pull_request workflow does nothing and holds no
+# secrets: finishing is its whole job. Ship it, Review sync and Backfill start when it finishes (workflow_run, main's
+# own code) and read who, which pull request and which commit from GitHub itself (kgkit/relay.py), never from here.
+name: Pull request relay
+on:
+  pull_request:
+    types: [edited, closed]
+permissions: {}
+jobs:
+  relay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: echo "Relayed."

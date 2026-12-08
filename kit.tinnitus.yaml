@@ -1,0 +1,190 @@
+# Knowledge Quality Kit configuration: tinnitus knowledge graph (v0.1)
+# Read by export_biolink.py (sections: project, biolink, kinds, predicates)
+# and by the quality checks (sections: freshness, registries, proposals).
+
+project:
+  name: Tinnitus Knowledge Graph
+  prefix: tin                     # own identifier namespace, e.g. tin:tinnitus
+  primary_knowledge_source: infores:tinnitus-kg   # own value; replace if registered elsewhere
+  default_agent_type: automated_agent
+  default_knowledge_level: knowledge_assertion
+
+biolink:
+  version: "4.4.6"
+  # Files are fetched from the release tag and cached unless --biolink-dir is given.
+  model_url: https://raw.githubusercontent.com/biolink/biolink-model/v{version}/src/biolink_model/schema/biolink_model.yaml
+  context_url: https://raw.githubusercontent.com/biolink/biolink-model/v{version}/project/jsonld/biolink_model.context.jsonld
+
+# Record kind -> Biolink categories. A record may override with its own "category" list.
+# export: false keeps a kind out of the Biolink graph (it stays on the website).
+kinds:
+  condition:        { category: [biolink:PhenotypicFeature] }      # tinnitus and its subtypes (HP)
+  related_condition: { category: [biolink:Disease] }               # hearing loss, Meniere's (MONDO)
+  mechanism:        { category: [biolink:PathologicalProcess] }
+  drug:             { category: [biolink:Drug] }
+  intervention:     { category: [biolink:Treatment] }              # CBT, sound therapy, neuromodulation therapy
+  device:           { category: [biolink:Device] }                 # specific device products
+  app:              { category: [biolink:Device] }                 # regulated digital therapeutics only
+  trial:            { category: [biolink:ClinicalTrial] }
+  paper:            { category: [biolink:JournalArticle] }
+  researcher:       { category: [biolink:Agent] }
+  organisation:     { category: [biolink:Agent] }
+  gene:             { category: [biolink:Gene] }
+  anatomy:          { category: [biolink:AnatomicalEntity] }
+  risk_factor:      { category: [biolink:EnvironmentalExposure] }
+  measure:          { category: [biolink:ClinicalMeasurement] }
+  open_question:    { export: false }
+
+# Project relationship name -> Biolink predicate.
+predicates:
+  treats: biolink:treats
+  in_trials_for: biolink:in_clinical_trials_for
+  studied_to_treat: biolink:studied_to_treat
+  applied_to_treat: biolink:applied_to_treat
+  ameliorates: biolink:ameliorates_condition
+  beneficial_in_models_for: biolink:beneficial_in_models_for
+  side_effect: biolink:has_side_effect
+  adverse_event: biolink:has_adverse_event
+  contributes_to: biolink:contributes_to
+  causes: biolink:causes
+  predisposes_to: biolink:predisposes_to_condition
+  subtype_of: biolink:subclass_of
+  has_phenotype: biolink:has_phenotype
+  target_for: biolink:target_for
+  located_in: biolink:located_in
+  member_of: biolink:member_of
+  studies_condition: biolink:related_to      # trial -> condition; Biolink has no closer predicate
+  related_to: biolink:related_to
+
+# ---- Used by the quality checks, not by the exporter ----
+
+# ---- Evidence fields (field registry; read by kgkit/extract.py). Medical preset; each topic may replace it all. ----
+# status: draft = tried on the test set and reported only; active = proposed for review on every run; off = ignored.
+fields_file: fields.tinnitus.yaml   # evidence fields (the field registry), edited in the editor at /admin/
+
+extraction:                      # the daily extraction test run on a fixed set
+  test_cap: 10
+  test_trials: [NCT05650645, NCT05963542, NCT06646302, NCT03511807, NCT05434637, NCT06799169, NCT07893860, NCT07941648]
+
+codes:                           # read by kgkit/codes.py: standard identifiers so topics join one graph
+  required:                      # kind -> vocabularies; a record needs at least one exact code from the list
+    condition: [MONDO, HP]
+    related_condition: [MONDO, HP]
+  preferred:                     # kind -> vocabulary other topics link through; warning when missing
+    condition: MONDO
+    related_condition: MONDO
+  other_records: []              # empty: every other section in hub.yaml; same name must share a code
+  blocking: true                 # errors stop the build
+
+freshness:                       # maximum age of asOf, in days
+  - { kinds: [trial], status: [recruiting, active, not_yet_recruiting], days: 120, critical: true }
+  - { kinds: [drug, intervention, device, app], days: 180, critical: true }
+  - { kinds: [condition, related_condition], days: 180, critical: true }
+  - { kinds: [trial], days: 365, critical: false }
+  - { kinds: [mechanism, gene, anatomy, risk_factor, measure], days: 365, critical: false }
+  - { kinds: [researcher, organisation], days: 365, critical: false }
+  - { kinds: [paper], days: 730, critical: false }
+  - { kinds: [open_question], days: 180, critical: false }
+critical_stale_limit: 0.05       # build fails above 5 percent of critical records
+
+registries:                      # fact-check sources
+  - { kind: trial, source: clinicaltrials_gov_v2, id_field: xrefs, id_prefix: CLINICALTRIALS,
+      compare: [overall_status, phase, primary_completion_date, enrollment] }
+  - { kind: drug, source: openfda_label, compare: [us_approval], enabled: false }
+
+doi_check:
+  resolver: europe_pmc
+  require_quote_match: true
+
+feeds:
+  trials: { source: clinicaltrials_gov_v2, condition: tinnitus, condition_record: "tin:tinnitus", since_days: 30, max_results: 100 }
+  papers: { source: europe_pmc, query: 'TITLE:"tinnitus"', since_days: 30, max_results: 50 }
+  devices:
+    source: openfda_device
+    classification_query: tinnitus   # discover product codes whose device name mentions tinnitus
+    product_codes: [QVN]             # QVN: combined acoustic and electrical stimulation device for tinnitus
+    since_days: 90                   # FDA decisions are rare; older ones belong to a one-off backfill
+    max_results: 100
+
+# Records that claim a regulatory status must cite the regulator itself.
+regulatory:
+  claim_terms: [approved, approval, cleared, clearance, authorised, authorized, authorisation, authorization,
+                de novo, ce mark, ce-marked, licensed]
+  fact_prefixes: [fda_, ema_, mhra_, regulatory_]
+  regulator_domains: [fda.gov, federalregister.gov, ecfr.gov, ema.europa.eu, ec.europa.eu, gov.uk,
+                      tga.gov.au, canada.ca, pmda.go.jp]
+
+proposals:
+  auto_apply_sources: []         # none: every change waits for a person
+
+screener:                        # read by kgkit/screener.py: recommends tick or skip for every proposal; never approves
+  ai: false                      # true: an AI model also scores each item (needs SCREENER_BASE_URL and SCREENER_MODEL)
+  pre_tick: true                 # strong items arrive with Approved already ticked; the reviewer unticks and merges (owner, 23 Nov)
+  pre_tick_min: 0.8              # rules-and-learning score needed for a pre-tick (the AI score never counts)
+  tick_at: 0.65                  # at or above: "Recommended: tick"
+  skip_at: 0.35                  # at or below: "Recommended: skip"; between the two: "On the fence"
+
+drafting:                        # read by kgkit/draft.py (the drafting step)
+  review_mode: person            # every draft is ticked by a person; "sampled" is not available (model text never merges by itself)
+  cap: 20                        # most bare entries drafted per run
+  allowed_predicates: [studies_condition, in_trials_for, studied_to_treat, related_to]
+  banned_phrases: [cure, cures, cured, proven to, guaranteed, miracle, breakthrough, you should]
+
+# ---- Website (read by site/build_site.py) ----
+site:
+  title: Tinnitus Atlas
+  tagline: An open, cited map of what is known about tinnitus, checked every night.
+  base_url: https://tinnitus-atlas-test.pages.dev  # the Cloudflare Pages address; change when a domain is chosen
+  repo_url: https://github.com/tinnitus-atlas/test-site
+  licence_data: CC BY-NC 4.0              # owner, 25 Nov: free for the public, paid licence for commercial use; test_site overrides it
+  licence_data_url: https://creativecommons.org/licenses/by-nc/4.0/
+  licence_commercial: Commercial use (for example in a product or a paid service) needs a separate licence. Ask at
+  test_site: true                         # hides the site from search engines and labels it unreviewed; set false at launch
+  licence_code: MIT
+  licence_decided: true                   # chosen 25 Nov (launch check blocks while false)
+  subject: tinnitus and related conditions
+  clinical_review: false                  # true once a named clinician reviews records; until then the launched site says "Pilot"
+  contact_email: ""                       # role address for corrections, e.g. corrections@<domain>; launch check blocks until set
+  analytics_token: ""                     # Cloudflare Web Analytics site token; empty means no analytics (test sites never load it)
+  launch_target_records: 150              # launch check warns below this; a smaller pilot is allowed
+  urgent_care: >-
+    Go to an emergency department or call an ambulance if you have tinnitus after a head injury, or tinnitus with sudden hearing
+    loss, weakness in the muscles of your face, or a spinning feeling (vertigo). Ask for an urgent appointment with a doctor if
+    your tinnitus beats in time with your heartbeat.
+  urgent_care_source: https://www.nhs.uk/conditions/tinnitus/
+  kinds:                                  # order and labels on the site
+    condition: { label: Condition, plural: Conditions, path: conditions, schema: MedicalCondition }
+    related_condition: { label: Related condition, plural: Related conditions, path: related-conditions, schema: MedicalCondition }
+    intervention: { label: Treatment, plural: Treatments, path: treatments, schema: MedicalTherapy }
+    drug: { label: Drug, plural: Drugs, path: drugs, schema: Drug }
+    device: { label: Device, plural: Devices, path: devices, schema: MedicalDevice }
+    app: { label: App, plural: Apps, path: apps, schema: SoftwareApplication }
+    trial: { label: Trial, plural: Trials, path: trials, schema: MedicalTrial }
+    mechanism: { label: Mechanism, plural: Mechanisms, path: mechanisms, schema: MedicalEntity }
+    risk_factor: { label: Risk factor, plural: Risk factors, path: risk-factors, schema: MedicalRiskFactor }
+    measure: { label: Measure, plural: Measures, path: measures, schema: MedicalEntity }
+    gene: { label: Gene, plural: Genes, path: genes, schema: Gene }
+    anatomy: { label: Anatomy, plural: Anatomy, path: anatomy, schema: AnatomicalStructure }
+    paper: { label: Paper or guideline, plural: Papers and guidelines, path: papers, schema: ScholarlyArticle }
+    researcher: { label: Researcher, plural: Researchers, path: researchers, schema: Person }
+    organisation: { label: Organisation, plural: Organisations, path: organisations, schema: Organization }
+    open_question: { label: Open question, plural: Open questions, path: open-questions, schema: Question }
+  predicate_labels:                       # forward phrase | reverse phrase
+    treats: [treats, treated by]
+    in_trials_for: [in clinical trials for, in clinical trials]
+    studied_to_treat: [studied as a treatment for, studied treatments]
+    applied_to_treat: [used off-label for, used off-label]
+    ameliorates: [improves, improved by]
+    beneficial_in_models_for: [helped in lab or animal models of, helped in models]
+    side_effect: [has the side effect, side effect of]
+    adverse_event: [has the adverse event, adverse event of]
+    contributes_to: [contributes to, contributing factors]
+    causes: [causes, caused by]
+    predisposes_to: [raises the risk of, raised by]
+    subtype_of: [is a subtype of, subtypes]
+    has_phenotype: [features, featured in]
+    target_for: [proposed drug target for, proposed drug targets]
+    located_in: [located in, location of]
+    member_of: [member of, members]
+    studies_condition: [studies, studied in]
+    related_to: [related to, related]

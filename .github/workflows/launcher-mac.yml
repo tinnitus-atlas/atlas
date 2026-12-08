@@ -1,0 +1,120 @@
+# Builds Atlas Launcher.app and installs it on a real Mac the way a person would (downloaded disk image with the
+# "downloaded from the internet" flag, moved to Applications), then opens it and checks the launcher answers.
+# Runs when the launcher, the app builder or this workflow changes, and on demand. On main it also publishes a disk image (.dmg)
+# as a GitHub release ("Atlas Launcher <version>"): the standard Mac download, opened by Finder without Archive Utility.
+# The app carries its own Python (tools/launcher_app/bundle_python.py), so the person installs nothing.
+name: Launcher on a Mac
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ["launcher/**", "tools/launcher_app/**", "kgkit/**", ".github/workflows/launcher-mac.yml"]
+  push:
+    branches: [main]
+    paths: ["launcher/**", "tools/launcher_app/**", "kgkit/**", ".github/workflows/launcher-mac.yml"]
+permissions:
+  contents: write      # only to publish the release from main
+jobs:
+  mac:
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Build the app
+        run: |
+          # A private environment: the Mac's Python refuses system-wide installs (the app does the same on first start).
+          python3 -m venv /tmp/build-env
+          /tmp/build-env/bin/python -m pip install --quiet pyyaml==6.0.2
+          /tmp/build-env/bin/python tools/launcher_app/make_app.py --out dist
+          # The app's own Python (Apple silicon and Intel), checked against pinned fingerprints: nothing to install later.
+          /tmp/build-env/bin/python tools/launcher_app/bundle_python.py --app "dist/Atlas Launcher.app" --cache /tmp/py-cache
+          # Pack as a disk image: the app plus a shortcut to Applications, so the person drags one onto the other.
+          V="$(/tmp/build-env/bin/python -c 'import sys; sys.path.insert(0, "."); from launcher import server; print(server.VERSION)')"
+          rm -f dist/Atlas-Launcher-*.zip
+          mkdir -p /tmp/dmg-src
+          ditto "dist/Atlas Launcher.app" "/tmp/dmg-src/Atlas Launcher.app"
+          ln -s /Applications /tmp/dmg-src/Applications
+          hdiutil create -volname "Atlas Launcher" -srcfolder /tmp/dmg-src -ov -format UDZO "dist/Atlas-Launcher-$V.dmg"
+          hdiutil verify "dist/Atlas-Launcher-$V.dmg"
+          du -h "dist/Atlas-Launcher-$V.dmg"
+          echo "VERSION=$V" >> "$GITHUB_ENV"
+      - name: Check the app's own Python (both chip types)
+        run: |
+          RES="dist/Atlas Launcher.app/Contents/Resources"
+          CHECK='import sys, ssl, sqlite3, json, yaml, nacl.public; print(sys.version.split()[0], sys.platform, yaml.__version__, ssl.OPENSSL_VERSION, "nacl ok")'
+          "$RES/python-arm64/bin/python3" -c "$CHECK"
+          if arch -x86_64 /usr/bin/true 2>/dev/null; then
+            arch -x86_64 "$RES/python-x86_64/bin/python3" -c "$CHECK"
+          else
+            echo "No Rosetta on this runner: the Intel copy is checked by its fingerprint only (not run)."
+          fi
+      - name: Install like a download
+        run: |
+          mkdir -p ~/Downloads
+          cp dist/Atlas-Launcher-*.dmg ~/Downloads/
+          xattr -w com.apple.quarantine "0083;00000000;Safari;" ~/Downloads/Atlas-Launcher-*.dmg
+          # Open the disk image and drag the app to Applications, as a person does in Finder.
+          hdiutil attach -nobrowse -readonly -mountpoint /tmp/atlas-dmg ~/Downloads/Atlas-Launcher-*.dmg
+          test -L /tmp/atlas-dmg/Applications
+          ditto "/tmp/atlas-dmg/Atlas Launcher.app" "/Applications/Atlas Launcher.app"
+          hdiutil detach /tmp/atlas-dmg
+          test -x "/Applications/Atlas Launcher.app/Contents/MacOS/start"
+          xattr -dr com.apple.quarantine "/Applications/Atlas Launcher.app"
+          # The person allowed the app (Open Anyway), but files inside it can keep the download flag: keep it on the
+          # app's own Python so the starter has to clear it, as on a real download.
+          find "/Applications/Atlas Launcher.app/Contents/Resources/python-arm64/bin" -type f -exec xattr -w com.apple.quarantine "0083;00000000;Safari;" {} \;
+      - name: Open it, open it again, check it answers
+        env:
+          ATLAS_LAUNCHER_OPEN: /bin/echo
+          LAUNCHER_NO_KEYCHAIN: "1"
+        run: |
+          echo "Running natively: $(sysctl -n sysctl.proc_translated 2>/dev/null || echo 0) (0 = yes)"
+          # Another program already holds the usual port (8765), as on some Macs: the launcher must move on.
+          python3 -c "import socket,time; s=socket.socket(); s.bind(('127.0.0.1',8765)); s.listen(1); time.sleep(600)" &
+          sleep 1
+          # Opened twice at once (a double double-click): one launcher, no "address already in use".
+          "/Applications/Atlas Launcher.app/Contents/MacOS/start" &
+          FIRST=$!
+          "/Applications/Atlas Launcher.app/Contents/MacOS/start"
+          wait "$FIRST"
+          PORT="$(python3 -c "import json,os; print(json.load(open(os.path.expanduser('~/Library/Application Support/Atlas Launcher/control.json')))['port'])")"
+          echo "Launcher port: $PORT"
+          test "$PORT" != 8765
+          curl -sf "http://127.0.0.1:$PORT/ping"
+          curl -sf "http://127.0.0.1:$PORT/" | grep -q "Atlas launcher"
+          if grep -q "Address already in use" ~/Library/Application\ Support/Atlas\ Launcher/app.log; then echo "Two launchers fought over the port."; exit 1; fi
+          "/Applications/Atlas Launcher.app/Contents/MacOS/start"
+          grep -q "already running" ~/Library/Application\ Support/Atlas\ Launcher/app.log
+          # It used the app's own Python and installed nothing.
+          grep -q "python: bundled " ~/Library/Application\ Support/Atlas\ Launcher/app.log
+          if grep -q "preparing the Python environment" ~/Library/Application\ Support/Atlas\ Launcher/app.log; then echo "It prepared a Python environment: the app's own Python was not used."; exit 1; fi
+      - name: The app's own Python reaches GitHub over a verified connection
+        run: |
+          RT="$HOME/Library/Application Support/Atlas Launcher/runtime-$VERSION-arm64/bin/python3"
+          # Any answer from GitHub proves the verified connection worked; a certificate problem fails before any answer.
+          # (GitHub may answer 403 "rate limit exceeded" to shared runners: that still counts as connected.)
+          SSL_CERT_FILE=/etc/ssl/cert.pem "$RT" -c "
+          import urllib.request, urllib.error
+          try:
+              print(urllib.request.urlopen('https://api.github.com/zen', timeout=30).status)
+          except urllib.error.HTTPError as e:
+              print('connected; GitHub answered', e.code)
+          "
+      - name: Show the app's log
+        if: always()
+        run: cat ~/Library/Application\ Support/Atlas\ Launcher/app.log || true
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: atlas-launcher-app
+          path: dist/Atlas-Launcher-*.dmg
+      - name: Publish the release (main only)
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'   # only reviewed code from main is published
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="launcher-v$VERSION"
+          NOTES="Download Atlas-Launcher-$VERSION.dmg, double-click it, drag Atlas Launcher onto Applications, then open it from Applications. The first time, macOS asks you to allow it: System Settings > Privacy & Security > Open Anyway. Nothing else to install: the app carries its own Python."
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "dist/Atlas-Launcher-$VERSION.dmg" --clobber
+          else
+            gh release create "$TAG" "dist/Atlas-Launcher-$VERSION.dmg" --title "Atlas Launcher $VERSION" --notes "$NOTES"
+          fi

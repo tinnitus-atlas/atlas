@@ -1,0 +1,42 @@
+# Runs every check against the real services (Europe PMC, ClinicalTrials.gov, openFDA) and the official
+# Biolink validator, without changing any file. Start it from the Actions tab > Live check > Run workflow.
+# The digest appears on the run's summary page; the full reports are attached to the run.
+name: Live check
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: git clone --depth 1 --branch v4.4.6 https://github.com/biolink/biolink-model /tmp/biolink-model
+      - name: Run all checks (no git changes)
+        env:
+          NO_GIT: "1"
+          BIOLINK_DIR: /tmp/biolink-model
+        run: |
+          chmod +x run_nightly.sh run_validation.sh tools/each_section.sh
+          code=0; tools/each_section.sh --digest ./run_nightly.sh || code=$?
+          { echo "## Live check (exit code $code: 0 all clear, 1 blocking findings, 2 run failed)"; echo; \
+            cat reports/nightly.md 2>/dev/null || echo "nightly.md missing"; } >> "$GITHUB_STEP_SUMMARY"
+          [ "$code" -lt 2 ]
+      - name: Show details
+        if: always()
+        run: |
+          for f in exports/export_report.json exports/kgx_validation.json reports/factcheck.json; do
+            echo "===== $f"; [ -f "$f" ] && head -c 6000 "$f"; echo; done
+          echo "===== nightly.log (last 60 lines)"; tail -n 60 reports/nightly.log 2>/dev/null || true
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: reports
+          path: |
+            reports/
+            exports/

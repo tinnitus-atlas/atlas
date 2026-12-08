@@ -1,0 +1,114 @@
+# Drafting step, started by hand. Mode "sources" only fetches the source text and the drafter prompt for each bare
+# entry (and for any registry numbers given) and prints them, so a drafter can be tested without a model here.
+# Mode "draft" runs the drafting step and opens a "Nightly proposals drafts ..." pull request; it needs the repository
+# variables DRAFTER_BASE_URL and DRAFTER_MODEL and, for a hosted model, the secret DRAFTER_API_KEY.
+# Every night it also drafts for every switched-on section, but only on repositories whose variable
+# DRAFTING_ON_GITHUB is "true" (set by the launcher's Model step for a hosted model). Repositories that draft on their
+# own computer (a local model) leave it unset, so nothing runs twice.
+name: Drafting
+on:
+  schedule:
+    - cron: "37 3 * * *"
+  # Drafts made on the owner's computer arrive on a drafts-upload/ branch (launcher/jobs.py); the push itself starts
+  # publishing, so the computer's key needs no Actions permission.
+  push:
+    branches: ["drafts-upload/**"]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "sources (no model needed), draft, or publish (drafts uploaded from the owner's computer)"
+        default: "sources"
+      upload:
+        description: "publish only: the drafts-upload/ branch to publish (set by the launcher's drafting job)"
+        default: ""
+      trials:
+        description: "Optional registry numbers to include, separated by spaces (testing; nothing is saved)"
+        default: ""
+      cap:
+        description: "Most entries per run"
+        default: "20"
+      section:
+        description: "Hub section id (empty = the main section)"
+        default: ""
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: nightly
+  cancel-in-progress: false
+jobs:
+  drafting:
+    if: >-
+      (github.event_name != 'schedule' || vars.DRAFTING_ON_GITHUB == 'true') &&
+      (github.event_name != 'push' || github.event.deleted != true)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event_name == 'push' && 'main' || '' }}
+          token: ${{ secrets.NIGHTLY_TOKEN || github.token }}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Drafting
+        id: drafting
+        env:
+          GH_TOKEN: ${{ secrets.NIGHTLY_TOKEN || github.token }}
+          MODE: ${{ github.event_name == 'schedule' && 'draft' || github.event_name == 'push' && 'publish' || inputs.mode }}
+          EVENT: ${{ github.event_name }}
+          TRIALS: ${{ inputs.trials }}
+          CAP: ${{ inputs.cap }}
+          SECTION_IN: ${{ inputs.section }}
+          UPLOAD: ${{ github.event_name == 'push' && github.ref_name || inputs.upload }}
+          DRAFTER_BASE_URL: ${{ vars.DRAFTER_BASE_URL }}
+          DRAFTER_MODEL: ${{ vars.DRAFTER_MODEL }}
+          DRAFTER_API_KEY: ${{ secrets.DRAFTER_API_KEY }}
+        run: |
+          git config user.name "kg-nightly"
+          git config user.email "kg-nightly@users.noreply.github.com"
+          case "${CAP:-20}" in ''|*[!0-9]*) echo "cap must be a whole number"; exit 2;; esac
+          if [ "$EVENT" = "push" ]; then          # drafts-upload/<section>/<time> or drafts-upload/<time> (main section)
+            rest="${UPLOAD#drafts-upload/}"; SECTION_IN=""; case "$rest" in */*) SECTION_IN="${rest%/*}";; esac
+          fi
+          section_env="$(python3 -m kgkit.hub env --id "${SECTION_IN:-main}")" || { echo "unknown section"; exit 2; }
+          eval "$section_env"
+          if [ "${MODE:-sources}" = "publish" ]; then
+            case "$UPLOAD" in drafts-upload/*) ;; *) echo "publish needs a drafts-upload/ branch"; exit 2;; esac
+            chmod +x run_drafts.sh
+            git fetch -q origin "$UPLOAD" || { echo "upload branch not found"; exit 2; }
+            DAY="$(date -u +%Y-%m-%d)"
+            # Summary check results made on the owner's computer: published like the nightly summary check.
+            SC="$RECORDS_DIR/summary_checks.json"
+            if git cat-file -e "origin/$UPLOAD:$SC" 2>/dev/null; then
+              git show "origin/$UPLOAD:$SC" > "$SC"
+              if [ -n "$(git status --porcelain -- "$SC")" ]; then
+                tools/publish_via_pr.sh "nightly/${BRANCH_SECTION}summary-checks-$DAY" "Update summary checks ${SECTION_TAG}$DAY" "$SC" >> "$GITHUB_STEP_SUMMARY" || true
+              fi
+            fi
+            if git cat-file -e "origin/$UPLOAD:$REPORTS/proposals.json" 2>/dev/null; then
+              DRAFTS_FROM="$UPLOAD" ./run_drafts.sh >> "$GITHUB_STEP_SUMMARY"
+            else
+              git push -q origin --delete "$UPLOAD" || true
+            fi
+          elif [ "${MODE:-sources}" = "draft" ]; then
+            chmod +x run_drafts.sh
+            if [ "$EVENT" = "schedule" ]; then
+              tools/each_section.sh ./run_drafts.sh "${CAP:-20}" >> "$GITHUB_STEP_SUMMARY"
+            else
+              ./run_drafts.sh "${CAP:-20}" >> "$GITHUB_STEP_SUMMARY"
+            fi
+          else
+            args=()
+            for t in ${TRIALS:-}; do args+=(--trial "$t"); done
+            mkdir -p "$REPORTS"
+            python3 -m kgkit.draft --config "$CONFIG" --records "$RECORDS" --reports "$REPORTS" \
+              --sources-only --cap "${CAP:-20}" "${args[@]}"
+            echo "## Draft sources" >> "$GITHUB_STEP_SUMMARY"
+            python3 -c "import json;[print(f\"- {e['record']}: {e.get('url') or e.get('error')}\") for e in json.load(open('$REPORTS/draft_sources.json'))]" >> "$GITHUB_STEP_SUMMARY"
+            echo "DRAFT_SOURCES_JSON_BEGIN"
+            cat "$REPORTS/draft_sources.json"
+            echo "DRAFT_SOURCES_JSON_END"
+          fi

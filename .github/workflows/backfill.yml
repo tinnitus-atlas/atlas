@@ -1,0 +1,119 @@
+# Backfill: proposes older trials, papers and FDA device decisions in a pull request titled
+# "Nightly proposals backfill <since>-<until> days ...", so the existing approval and apply steps handle it unchanged.
+# Stages run themselves (kgkit/backfill_plan.py): 183-30 days (pilot), then 365-183, then 730-365, each starting when
+# a review is merged and the previous stage was merged. Started by hand, it uses the window given.
+# Repository variable BACKFILL_AUTO=off stops the chain.
+name: Backfill
+on:
+  # A merged review arrives through the pull request relay (GitHub blocks pull_request_target here): kgkit/relay.py.
+  workflow_run:
+    workflows: ["Pull request relay"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      since_days:
+        description: "Oldest edge of the window, in days back"
+        default: "183"
+      until_days:
+        description: "Newest edge of the window, in days back (30 = where the nightly stops)"
+        default: "30"
+      paper_cap:
+        description: "Most papers to propose (the rest are queued)"
+        default: "30"
+      section:
+        description: "Hub section id (empty = the main section)"
+        default: ""
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  relay:
+    # Every relayed pull request event starts this workflow; only a merged review goes on. Read from GitHub itself.
+    if: github.event_name == 'workflow_run' && github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      ok: ${{ steps.facts.outputs.ok }}
+      number: ${{ steps.facts.outputs.number }}
+      title: ${{ steps.facts.outputs.title }}
+      merged: ${{ steps.facts.outputs.merged }}
+      state: ${{ steps.facts.outputs.state }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - name: Read the relayed event from GitHub
+        id: facts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -m kgkit.relay
+  backfill:
+    needs: relay
+    # Automatic start: only after a review pull request was merged. Nothing from the pull request is checked out.
+    # Concurrency here, not for the whole workflow: every relayed edit starts this workflow, and a workflow-level group
+    # would cancel a nightly run waiting in the same group.
+    if: >-
+      always() && (github.event_name == 'workflow_dispatch' ||
+      (needs.relay.outputs.ok == 'true' && needs.relay.outputs.merged == 'true' &&
+       startsWith(needs.relay.outputs.title, 'Nightly proposals')))
+    concurrency:
+      group: nightly
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+          token: ${{ secrets.NIGHTLY_TOKEN || github.token }}
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Pick the window
+        id: plan
+        env:
+          GH_TOKEN: ${{ secrets.NIGHTLY_TOKEN || github.token }}
+          BACKFILL_AUTO: ${{ vars.BACKFILL_AUTO }}
+          EVENT: ${{ github.event_name }}
+          PR_NUMBER: ${{ needs.relay.outputs.number }}
+          SINCE_IN: ${{ inputs.since_days }}
+          UNTIL_IN: ${{ inputs.until_days }}
+          SECTION_IN: ${{ inputs.section }}
+          PR_TITLE: ${{ needs.relay.outputs.title }}
+        run: |
+          # Each hub section runs its own chain: a merged review starts the next stage of its own section only.
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            section_env="$(python3 -m kgkit.hub env --id "${SECTION_IN:-main}")" || { echo "none=unknown section"; exit 0; }
+          else
+            section_env="$(python3 -m kgkit.hub for-title "$PR_TITLE")" || { echo "none=unknown section"; exit 0; }
+          fi
+          eval "$section_env"
+          if ! python3 -m kgkit.hub ids | grep -qx "${SECTION_ID:-main}"; then echo "none=section switched off"; exit 0; fi
+          echo "section=${SECTION_ID:-main}" >> "$GITHUB_OUTPUT"
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            echo "since=${SINCE_IN:-183}" >> "$GITHUB_OUTPUT"
+            echo "until=${UNTIL_IN:-30}" >> "$GITHUB_OUTPUT"
+          else
+            python3 -m kgkit.backfill_plan | tee -a "$GITHUB_OUTPUT"
+          fi
+      - name: Backfill
+        id: backfill
+        if: steps.plan.outputs.since != ''
+        env:
+          GH_TOKEN: ${{ secrets.NIGHTLY_TOKEN || github.token }}
+          SINCE_DAYS: ${{ steps.plan.outputs.since }}
+          UNTIL_DAYS: ${{ steps.plan.outputs.until }}
+          PAPER_CAP: ${{ inputs.paper_cap }}
+          SECTION: ${{ steps.plan.outputs.section }}
+        run: |
+          eval "$(python3 -m kgkit.hub env --id "${SECTION:-main}")"
+          git config user.name "kg-nightly"
+          git config user.email "kg-nightly@users.noreply.github.com"
+          chmod +x run_backfill.sh
+          ./run_backfill.sh "${SINCE_DAYS:-183}" "${UNTIL_DAYS:-30}" "${PAPER_CAP:-30}" >> "$GITHUB_STEP_SUMMARY"
