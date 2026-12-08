@@ -1,0 +1,51 @@
+# Ship it: when the owner ticks "Ship it" in a pull request, this brings the pull request up to date with main, waits
+# for the tests and merges it. See docs/ship-it.md. The merge itself uses a GitHub App key minted per run (one hour,
+# this repository only); this workflow's own token can only read. Workflow changes are always merged by the owner.
+name: Ship it
+on:
+  # The owner's tick arrives through the pull request relay (GitHub blocks pull_request_target here): see kgkit/relay.py.
+  workflow_run:
+    workflows: ["Tests", "Review sync", "Pull request relay"]
+    types: [completed]
+  push:
+    branches: [main]
+  schedule:
+    - cron: "41 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  pull-requests: read
+  checks: read
+  actions: read
+concurrency:
+  # Each owner edit runs on its own (so a tick is never dropped); the other triggers queue as one sweep.
+  group: ship-it-${{ github.event.workflow_run.name == 'Pull request relay' && github.run_id || 'sweep' }}
+  cancel-in-progress: false
+jobs:
+  ship:
+    # Relay runs: only the owner's events can approve; kgkit/shipit.py checks again with GitHub's own records.
+    if: github.event.workflow_run.name != 'Pull request relay' || github.event.workflow_run.triggering_actor.login == vars.REVIEW_OWNER
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # The app key is an environment secret: the "ship-it" environment only allows main, so a workflow on any other
+    # branch cannot read it.
+    environment: ship-it
+    steps:
+      # Checks out main, never the pull request's code: nothing from a pull request runs with the app key.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      # Review pull requests: main's own review code recomputes the record changes from the ticks (kgkit/shipit.py).
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml==6.0.2
+      - name: Ship ticked pull requests
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+          SHIPIT_APP_ID: ${{ vars.SHIPIT_APP_ID }}
+          SHIPIT_APP_KEY: ${{ secrets.SHIPIT_APP_KEY }}
+          REVIEW_OWNER: ${{ vars.REVIEW_OWNER }}
+          REVIEW_BOT: ${{ vars.REVIEW_BOT }}
+        run: python3 -m kgkit.shipit

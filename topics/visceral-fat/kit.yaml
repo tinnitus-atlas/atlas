@@ -1,0 +1,377 @@
+# Draft settings for the visceral fat hub section (not built or run yet; used after the engine split).
+# Outcome-led section: the central record is visceral fat itself (anatomy, UBERON:0035818), not a disease.
+# Conditions such as abdominal obesity (HP:0012743) link to it. Codes, sources and wording are per topic.
+# Open: urgent-care text needs a verified public-health source before launch; feed queries to be checked on a dry run.
+project:
+  name: Visceral Fat Atlas (draft hub section)
+  prefix: vf
+  primary_knowledge_source: infores:visceral-fat-kg
+  default_agent_type: automated_agent
+  default_knowledge_level: knowledge_assertion
+biolink:
+  version: 4.4.6
+  model_url: https://raw.githubusercontent.com/biolink/biolink-model/v{version}/src/biolink_model/schema/biolink_model.yaml
+  context_url: https://raw.githubusercontent.com/biolink/biolink-model/v{version}/project/jsonld/biolink_model.context.jsonld
+kinds:
+  condition:
+    category:
+    - biolink:PhenotypicFeature
+  related_condition:
+    category:
+    - biolink:Disease
+  mechanism:
+    category:
+    - biolink:PathologicalProcess
+  drug:
+    category:
+    - biolink:Drug
+  intervention:
+    category:
+    - biolink:Treatment
+  device:
+    category:
+    - biolink:Device
+  app:
+    category:
+    - biolink:Device
+  trial:
+    category:
+    - biolink:ClinicalTrial
+  paper:
+    category:
+    - biolink:JournalArticle
+  researcher:
+    category:
+    - biolink:Agent
+  organisation:
+    category:
+    - biolink:Agent
+  gene:
+    category:
+    - biolink:Gene
+  anatomy:
+    category:
+    - biolink:AnatomicalEntity
+  risk_factor:
+    category:
+    - biolink:EnvironmentalExposure
+  measure:
+    category:
+    - biolink:ClinicalMeasurement
+  open_question:
+    export: false
+predicates:
+  treats: biolink:treats
+  in_trials_for: biolink:in_clinical_trials_for
+  studied_to_treat: biolink:studied_to_treat
+  applied_to_treat: biolink:applied_to_treat
+  ameliorates: biolink:ameliorates_condition
+  beneficial_in_models_for: biolink:beneficial_in_models_for
+  side_effect: biolink:has_side_effect
+  adverse_event: biolink:has_adverse_event
+  contributes_to: biolink:contributes_to
+  causes: biolink:causes
+  predisposes_to: biolink:predisposes_to_condition
+  subtype_of: biolink:subclass_of
+  has_phenotype: biolink:has_phenotype
+  target_for: biolink:target_for
+  located_in: biolink:located_in
+  member_of: biolink:member_of
+  studies_condition: biolink:related_to
+  related_to: biolink:related_to
+codes:
+  required:
+    anatomy:
+    - UBERON
+    condition:
+    - MONDO
+    - HP
+    related_condition:
+    - MONDO
+    - HP
+  preferred:
+    condition: MONDO
+    related_condition: MONDO
+  other_records: []              # empty: every other section in hub.yaml; same name must share a code
+  blocking: true
+freshness:
+- kinds:
+  - trial
+  status:
+  - recruiting
+  - active
+  - not_yet_recruiting
+  days: 120
+  critical: true
+- kinds:
+  - drug
+  - intervention
+  - device
+  - app
+  days: 180
+  critical: true
+- kinds:
+  - condition
+  - related_condition
+  days: 180
+  critical: true
+- kinds:
+  - trial
+  days: 365
+  critical: false
+- kinds:
+  - mechanism
+  - gene
+  - anatomy
+  - risk_factor
+  - measure
+  days: 365
+  critical: false
+- kinds:
+  - researcher
+  - organisation
+  days: 365
+  critical: false
+- kinds:
+  - paper
+  days: 730
+  critical: false
+- kinds:
+  - open_question
+  days: 180
+  critical: false
+critical_stale_limit: 0.05
+registries:
+- kind: trial
+  source: clinicaltrials_gov_v2
+  id_field: xrefs
+  id_prefix: CLINICALTRIALS
+  compare:
+  - overall_status
+  - phase
+  - primary_completion_date
+  - enrollment
+doi_check:
+  resolver: europe_pmc
+  require_quote_match: true
+feeds:
+  trials:
+    source: clinicaltrials_gov_v2
+    condition: visceral fat
+    condition_record: vf:visceral-fat
+    since_days: 30
+    max_results: 100
+  papers:
+    source: europe_pmc
+    query: (TITLE:"visceral fat" OR TITLE:"visceral adipose" OR TITLE:"intra-abdominal fat" OR TITLE:"visceral adiposity")
+    since_days: 30
+    max_results: 50
+regulatory:
+  claim_terms:
+  - approved
+  - approval
+  - cleared
+  - clearance
+  - authorised
+  - authorized
+  - authorisation
+  - authorization
+  - de novo
+  - ce mark
+  - ce-marked
+  - licensed
+  fact_prefixes:
+  - fda_
+  - ema_
+  - mhra_
+  - regulatory_
+  regulator_domains:
+  - fda.gov
+  - federalregister.gov
+  - ecfr.gov
+  - ema.europa.eu
+  - ec.europa.eu
+  - gov.uk
+  - tga.gov.au
+  - canada.ca
+  - pmda.go.jp
+proposals:
+  auto_apply_sources: []
+screener:
+  ai: false
+  pre_tick: true
+  pre_tick_min: 0.8
+  tick_at: 0.65
+  skip_at: 0.35
+drafting:
+  review_mode: person
+  cap: 20
+  allowed_predicates:
+  - studies_condition
+  - in_trials_for
+  - studied_to_treat
+  - related_to
+  banned_phrases:
+  - cure
+  - cures
+  - cured
+  - proven to
+  - guaranteed
+  - miracle
+  - breakthrough
+  - you should
+site:
+  title: Visceral Fat Atlas
+  tagline: 'An open, cited map of what is known about visceral fat: what changes it, how it is measured, and what it is linked
+    to.'
+  base_url: https://tinnitus-atlas-test.pages.dev
+  repo_url: https://github.com/tinnitus-atlas/test-site
+  licence_data: CC BY-NC 4.0
+  licence_data_url: https://creativecommons.org/licenses/by-nc/4.0/
+  licence_commercial: Commercial use (for example in a product or a paid service) needs a separate licence. Ask at
+  test_site: true
+  licence_code: MIT
+  licence_decided: true
+  subject: visceral fat and what changes it
+  clinical_review: false
+  contact_email: ''
+  analytics_token: ''
+  launch_target_records: 150
+  urgent_care: ''
+  urgent_care_source: ''
+  kinds:
+    condition:
+      label: Condition
+      plural: Conditions
+      path: conditions
+      schema: MedicalCondition
+    related_condition:
+      label: Related condition
+      plural: Related conditions
+      path: related-conditions
+      schema: MedicalCondition
+    intervention:
+      label: Treatment
+      plural: Treatments
+      path: treatments
+      schema: MedicalTherapy
+    drug:
+      label: Drug
+      plural: Drugs
+      path: drugs
+      schema: Drug
+    device:
+      label: Device
+      plural: Devices
+      path: devices
+      schema: MedicalDevice
+    app:
+      label: App
+      plural: Apps
+      path: apps
+      schema: SoftwareApplication
+    trial:
+      label: Trial
+      plural: Trials
+      path: trials
+      schema: MedicalTrial
+    mechanism:
+      label: Mechanism
+      plural: Mechanisms
+      path: mechanisms
+      schema: MedicalEntity
+    risk_factor:
+      label: Risk factor
+      plural: Risk factors
+      path: risk-factors
+      schema: MedicalRiskFactor
+    measure:
+      label: Measure
+      plural: Measures
+      path: measures
+      schema: MedicalEntity
+    gene:
+      label: Gene
+      plural: Genes
+      path: genes
+      schema: Gene
+    anatomy:
+      label: Anatomy
+      plural: Anatomy
+      path: anatomy
+      schema: AnatomicalStructure
+    paper:
+      label: Paper or guideline
+      plural: Papers and guidelines
+      path: papers
+      schema: ScholarlyArticle
+    researcher:
+      label: Researcher
+      plural: Researchers
+      path: researchers
+      schema: Person
+    organisation:
+      label: Organisation
+      plural: Organisations
+      path: organisations
+      schema: Organization
+    open_question:
+      label: Open question
+      plural: Open questions
+      path: open-questions
+      schema: Question
+  predicate_labels:
+    treats:
+    - treats
+    - treated by
+    in_trials_for:
+    - in clinical trials for
+    - in clinical trials
+    studied_to_treat:
+    - studied as a treatment for
+    - studied treatments
+    applied_to_treat:
+    - used off-label for
+    - used off-label
+    ameliorates:
+    - improves
+    - improved by
+    beneficial_in_models_for:
+    - helped in lab or animal models of
+    - helped in models
+    side_effect:
+    - has the side effect
+    - side effect of
+    adverse_event:
+    - has the adverse event
+    - adverse event of
+    contributes_to:
+    - contributes to
+    - contributing factors
+    causes:
+    - causes
+    - caused by
+    predisposes_to:
+    - raises the risk of
+    - raised by
+    subtype_of:
+    - is a subtype of
+    - subtypes
+    has_phenotype:
+    - features
+    - featured in
+    target_for:
+    - proposed drug target for
+    - proposed drug targets
+    located_in:
+    - located in
+    - location of
+    member_of:
+    - member of
+    - members
+    studies_condition:
+    - studies
+    - studied in
+    related_to:
+    - related to
+    - related

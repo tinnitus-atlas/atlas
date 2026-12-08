@@ -1,0 +1,15 @@
+# Hub: one site, one section per topic. Each section has its own settings file and records; the engine is shared.
+# A section with enabled: false is listed but not built or run yet. Read by kgkit/hub.py and site/build_site.py.
+title: Atlas
+tagline: Open, cited maps of what is known, and not known, about understudied conditions. Checked every night.
+base_url: https://tinnitus-atlas-test.pages.dev
+legacy_root: tinnitus     # this section used to be the whole site; its old addresses redirect into its section
+sections:
+  - id: tinnitus
+    config: kit.tinnitus.yaml
+    records: records/tinnitus.records.json
+    enabled: true
+  - id: visceral-fat
+    config: topics/visceral-fat/kit.yaml
+    records: topics/visceral-fat/records.json
+    enabled: false        # switched on by the launcher's first run

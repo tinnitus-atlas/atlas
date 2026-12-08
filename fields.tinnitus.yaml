@@ -1,0 +1,121 @@
+# Evidence fields (the field registry) for the tinnitus section: what the extraction step looks for in each
+# trial or paper. Read through fields_file in kit.tinnitus.yaml (kgkit/common.py) and edited in the editor at
+# /admin/ (screen "Evidence fields"). status: draft = tested only, active = shown and proposed, off = not used.
+fields:
+- key: study_design
+  label: Study design
+  type: choice
+  applies_to:
+  - trial
+  - paper
+  status: draft
+  options:
+  - randomised trial
+  - non-randomised trial
+  - cohort
+  - case series
+  - case report
+  - systematic review
+  - meta-analysis
+  - animal or lab study
+  - other
+  instruction: What kind of study is this?
+- key: sample_size
+  label: Sample size
+  type: number
+  applies_to:
+  - trial
+  - paper
+  status: draft
+  instruction: How many people (or animals) were studied or planned to be enrolled?
+- key: population
+  label: Population
+  type: text
+  applies_to:
+  - trial
+  - paper
+  status: draft
+  instruction: 'Who was studied: age group, sex, hearing status, how long they have had the condition, in plain
+    words.'
+- key: comparison
+  label: Compared with
+  type: text
+  applies_to:
+  - trial
+  - paper
+  status: draft
+  instruction: What was the treatment compared with (placebo, waiting list, usual care, another treatment, none)?
+- key: outcomes
+  label: Outcomes and results
+  type: list
+  applies_to:
+  - trial
+  - paper
+  status: draft
+  instruction: Each outcome measured and its result as stated, including the direction (better, worse, no difference,
+    mixed) and the time point.
+- key: subgroups
+  label: Subgroup results
+  type: list
+  applies_to:
+  - trial
+  - paper
+  status: draft
+  instruction: Each result the authors report for a subgroup (for example people with hearing loss), with its direction.
+- key: adverse_events
+  label: Side effects and adverse events
+  type: list
+  applies_to:
+  - trial
+  - paper
+  status: draft
+  instruction: Each reported side effect or adverse event, how often, and whether serious.
+- key: did_not_work
+  label: What did not work
+  type: text
+  applies_to:
+  - trial
+  - paper
+  status: draft
+  instruction: Outcomes or approaches the study found no benefit for.
+- key: surprising_findings
+  label: Surprising findings
+  type: text
+  applies_to:
+  - trial
+  - paper
+  status: draft
+  instruction: Results the authors themselves call unexpected or surprising.
+- key: limitations
+  label: Limitations
+  type: text
+  applies_to:
+  - trial
+  - paper
+  status: draft
+  instruction: Limitations the authors state.
+- key: future_research
+  label: Recommended future research
+  type: text
+  applies_to:
+  - trial
+  - paper
+  status: draft
+  instruction: Studies or questions the authors recommend next.
+- key: funding_conflicts
+  label: Funding and conflicts
+  type: text
+  applies_to:
+  - trial
+  - paper
+  status: draft
+  instruction: Who funded the study and the conflicts of interest the authors declare.
+- key: certainty
+  label: Certainty of evidence
+  type: text
+  applies_to:
+  - trial
+  - paper
+  status: draft
+  instruction: The certainty or evidence grade stated by the authors or a review (for example GRADE). Never judge
+    it yourself.
