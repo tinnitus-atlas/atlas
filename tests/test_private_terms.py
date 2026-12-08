@@ -16,6 +16,17 @@ import pytest
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ("records/", "reports/", "topics/", "tests/fixtures/")
 
+# Detectors that need no list: they catch whole kinds of private material, whatever the words.
+GENERIC = {
+    "personal email address": re.compile(r"[A-Za-z0-9._%+-]+@(?!users\.noreply\.github\.com|noreply\.github\.com|anthropic\.com|example\.(?:com|org|net|invalid)|[a-z0-9-]+\.example\b)[A-Za-z0-9-]+\.[A-Za-z0-9.-]*[a-z]{2,}"),
+    "computer name on a local network": re.compile(r"\b[A-Za-z0-9-]+\.local\b"),
+    "home folder path": re.compile(r"/Users/(?!runner\b|<)[A-Za-z0-9._-]+|/home/(?!runner\b|<)[a-z][A-Za-z0-9._-]+"),
+    "private network address": re.compile(r"\b(?:192\.168|10\.\d{1,3}|172\.(?:1[6-9]|2\d|3[01]))\.\d{1,3}\.\d{1,3}\b"),
+    "link to a private chat or session": re.compile(r"claude\.ai/(?:code|chat|artifact|project)/|chatgpt\.com/(?:c|share)/"),
+    "conversation transcript": re.compile(r"^(?:Human|Assistant|User|AI):\s", re.M),
+}
+GENERIC_SKIP = ("tests/test_private_terms.py",)
+
 
 def load_terms():
     raw = os.environ.get("PRIVATE_TERMS", "")
@@ -52,6 +63,27 @@ def test_no_private_terms_in_tracked_files():
             if any(p.search(line) for p in pats):
                 hits.append(f"{name}:{n}")
     assert not hits, "private terms found at: " + ", ".join(hits[:50])
+
+
+def test_no_private_material_of_any_kind():
+    """Runs without the list: e-mail addresses, local computer names, home folders, private network addresses,
+    chat links and transcripts never belong in a public repository. Research data is exempt only from the e-mail rule
+    (published papers list corresponding authors)."""
+    hits = []
+    for name in tracked_files():
+        if name in GENERIC_SKIP:
+            continue
+        try:
+            text = (ROOT / name).read_text(encoding="utf-8")
+        except (UnicodeDecodeError, OSError):
+            continue
+        for kind, pat in GENERIC.items():
+            if kind == "personal email address" and name.startswith(DATA):
+                continue
+            for n, line in enumerate(text.splitlines(), 1):
+                if pat.search(line):
+                    hits.append(f"{name}:{n} ({kind})")
+    assert not hits, "private material found at: " + ", ".join(hits[:50])
 
 
 def test_no_private_terms_in_recent_commit_messages():
