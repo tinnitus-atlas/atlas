@@ -224,8 +224,8 @@ site:
   title: Visceral Fat Atlas
   tagline: 'An open, cited map of what is known about visceral fat: what changes it, how it is measured, and what it is linked
     to.'
-  base_url: https://tinnitus-atlas-test.pages.dev
-  repo_url: https://github.com/tinnitus-atlas/test-site
+  base_url: https://tinnitus-atlas.pages.dev
+  repo_url: https://github.com/tinnitus-atlas/atlas
   licence_data: CC BY-NC 4.0
   licence_data_url: https://creativecommons.org/licenses/by-nc/4.0/
   licence_commercial: Commercial use (for example in a product or a paid service) needs a separate licence. Ask at

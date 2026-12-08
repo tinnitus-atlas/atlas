@@ -134,8 +134,8 @@ drafting:                        # read by kgkit/draft.py (the drafting step)
 site:
   title: Tinnitus Atlas
   tagline: An open, cited map of what is known about tinnitus, checked every night.
-  base_url: https://tinnitus-atlas-test.pages.dev  # the Cloudflare Pages address; change when a domain is chosen
-  repo_url: https://github.com/tinnitus-atlas/test-site
+  base_url: https://tinnitus-atlas.pages.dev  # the Cloudflare Pages address; change when a domain is chosen
+  repo_url: https://github.com/tinnitus-atlas/atlas
   licence_data: CC BY-NC 4.0              # owner, 25 Nov: free for the public, paid licence for commercial use; test_site overrides it
   licence_data_url: https://creativecommons.org/licenses/by-nc/4.0/
   licence_commercial: Commercial use (for example in a product or a paid service) needs a separate licence. Ask at

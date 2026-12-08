@@ -249,7 +249,7 @@ def test_editor_has_an_evidence_fields_screen_matching_the_registry_rules():
     import build_site
     gen = build_site.admin_config(hub.load())
     assert [c["files"][0]["file"] for c in gen["collections"]][:2] == ["records/tinnitus.records.json", "fields.tinnitus.yaml"]
-    assert gen["backend"]["repo"] == "tinnitus-atlas/test-site"
+    assert gen["backend"]["repo"] == "tinnitus-atlas/atlas"
     sub = {f["name"]: f for f in screen["fields"][0]["fields"]}
     assert set(sub["type"]["options"]) == extract.TYPES
     assert {o["value"] for o in sub["status"]["options"]} == extract.STATUSES
