@@ -171,6 +171,13 @@ class Site:
         return {"label": m.get("label", kind.replace("_", " ").title()), "plural": m.get("plural", kind.replace("_", " ").title() + "s"),
                 "path": m.get("path", kind.replace("_", "-")), "schema": m.get("schema", "Thing")}
 
+    def key(self, kind: str) -> str:
+        """The record kind's colour key, the same in the legend, on record pages and in lists."""
+        present = {r["kind"] for r in self.records}
+        order = [k for k in self.kinds if k in present] + sorted(present - set(self.kinds))
+        n = (order.index(kind) if kind in order else sum(map(ord, kind))) % 8 + 1
+        return f'<i class="key k{n}" aria-hidden="true"></i>'
+
     def url(self, r: dict) -> str:
         return f"/{self.kind_meta(r['kind'])['path']}/{self.slugs[r['id']]}/"
 
@@ -198,12 +205,13 @@ class Site:
 <header class="site"><div class="wrap"><a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="28" height="28"><span>{e(t)}</span></a>
 <nav class="top" aria-label="Main">{self.nav()}</nav></div></header>
 <main id="main"><div class="wrap">{body}</div></main>
-<footer class="site"><div class="wrap">Not medical advice. Every statement links to its source; check anything that matters there.
-Data {e(self.s.get('licence_data', ''))} · code {e(self.s.get('licence_code', ''))} · built {e(self.today)} ·
-<a href="/disclaimer/">Disclaimer</a> · <a href="/privacy/">Privacy</a> · <a href="/corrections/">Report an error</a> ·
-<a href="/api/v1/index.json">API</a> · <a href="/llms.txt">llms.txt</a> ·
-<a href="/changes/">Recent changes</a> · <a href="/digest/">Weekly digest</a> · <a href="/suggest/">Suggest an edit</a> ·
-<a href="/schema/">Data dictionary</a> · <a href="/data-sources/">Data sources</a> · <a href="/freshness/">Re-check dates</a> · <a href="/gaps/">What's missing</a></div></footer>
+<footer class="site"><div class="wrap foot-grid">
+<div class="foot-note"><p><strong>Not medical advice.</strong> Every statement links to its source; check anything that matters there.</p>
+<p>Data: {e(self.s.get('licence_data', ''))}. Code: {e(self.s.get('licence_code', ''))}. Built {e(self.today)}.</p></div>
+<nav class="foot-col" aria-label="This atlas"><h2>This atlas</h2><a href="/about/">Method and licence</a><a href="/changes/">Recent changes</a><a href="/digest/">Weekly digest</a><a href="/gaps/">What's missing</a></nav>
+<nav class="foot-col" aria-label="Help"><h2>Help</h2><a href="/corrections/">Report an error</a><a href="/suggest/">Suggest an edit</a><a href="/disclaimer/">Disclaimer</a><a href="/privacy/">Privacy</a></nav>
+<nav class="foot-col" aria-label="Data"><h2>Data</h2><a href="/api/">API guide</a><a href="/llms.txt">For AI tools</a><a href="/schema/">Data dictionary</a><a href="/data-sources/">Data sources</a><a href="/freshness/">Re-check dates</a></nav>
+</div></footer>
 <script src="/assets/app.js" defer></script>{beacon}</body></html>
 """
 
@@ -233,14 +241,15 @@ Data {e(self.s.get('licence_data', ''))} · code {e(self.s.get('licence_code', '
     # ---- pages -----------------------------------------------------------------
     def record_page(self, r: dict) -> str:
         km = self.kind_meta(r["kind"])
-        parts = [f'<p><span class="kind">{e(km["label"])}</span></p><h1>{e(r["name"])}</h1>',
-                 f'<p class="lede">{e(r.get("tldr"))}</p>']
+        head = [f'<p class="kindline">{self.key(r["kind"])}{e(km["label"])}</p><h1>{e(r["name"])}</h1>',
+                f'<p class="lede">{e(r.get("tldr"))}</p>']
         if r.get("summary"):
-            parts.append(f"<p>{e(r['summary'])}</p>")
-        parts.append(f'<p class="meta">Last checked {e(r.get("asOf"))}'
-                     + (f' · Status: {e(str(r["status"]).replace("_", " "))}' if r.get("status") else "") + "</p>")
-        parts.append(self.banner())
-        parts.append(self.trust_panel(r))
+            head.append(f'<p class="summary">{e(r["summary"])}</p>')
+        head.append('<p class="meta"><span>Last checked ' + e(r.get("asOf")) + '</span>'
+                    + (f'<span>Status: {e(str(r["status"]).replace("_", " "))}</span>' if r.get("status") else "") + "</p>")
+        head.append(self.banner())
+        parts = []                      # main column: what the evidence says
+        side = [self.trust_panel(r)]    # margin notes: how the page was made, facts, identifiers, sources
         facts = r.get("facts") or {}
         if facts:
             rows = []
@@ -249,7 +258,7 @@ Data {e(self.s.get('licence_data', ''))} · code {e(self.s.get('licence_code', '
                 link = f' <a href="{ext(src)}" rel="nofollow noopener">source</a>' if src else ""
                 label = re.sub(r"\b(Fda|Ema|Mhra|Ce)\b", lambda m: m.group(1).upper(), k.replace("_", " ").capitalize())
                 rows.append(f"<tr><th scope=\"row\">{e(label)}</th><td>{e(val)}{link}</td></tr>")
-            parts.append("<h2>Key facts</h2><div class=\"table-scroll\"><table>" + "".join(rows) + "</table></div>")
+            side.append('<section class="note"><h2>Key facts</h2><table class="facts">' + "".join(rows) + "</table></section>")
         evidence = r.get("evidence") or {}
         if evidence:
             labels = {f.get("key"): f.get("label") or f.get("key") for f in self.cfg.get("fields") or []}
@@ -278,18 +287,22 @@ Data {e(self.s.get('licence_data', ''))} · code {e(self.s.get('licence_code', '
             for x in r["xrefs"]:
                 href = resolver(x)
                 items.append(f'<li><a href="{ext(href)}" rel="nofollow noopener"><code>{e(x)}</code></a></li>' if href else f"<li><code>{e(x)}</code></li>")
-            parts.append('<h2>Identifiers</h2><ul class="plain ids">' + "".join(items) + "</ul>")
+            side.append('<section class="note"><h2>Identifiers</h2><ul class="plain ids">' + "".join(items) + "</ul></section>")
         if r.get("closeMatches"):
             items = [f'<li><code>{e(m.get("id"))}</code> {e(m.get("label"))}: <span class="meta">{e(m.get("note"))}</span></li>' for m in r["closeMatches"]]
-            parts.append('<h2>Close matches in standard vocabularies</h2><ul class="plain">' + "".join(items) + "</ul>")
+            side.append('<section class="note"><h2>Close matches in standard vocabularies</h2><ul class="plain">' + "".join(items) + "</ul></section>")
         srcs = r.get("sources") or []
-        parts.append("<h2>Sources</h2><ul>" + "".join(
-            f'<li><a href="{ext(s.get("url"))}" rel="nofollow noopener">{e(s.get("label") or s.get("url"))}</a></li>' for s in srcs) + "</ul>")
+        side.append('<section class="note"><h2>Sources</h2><ul class="sources">' + "".join(
+            f'<li><a href="{ext(s.get("url"))}" rel="nofollow noopener">{e(s.get("label") or s.get("url"))}</a></li>' for s in srcs) + "</ul></section>")
         repo = self.s.get("repo_url")
         if repo:
-            parts.append(f'<p class="meta">Spotted an error? <a href="/suggest/?record={e(r["id"])}">Suggest a correction</a> · '
-                         f'<a href="/api/v1/records/{e(self.slugs[r["id"]])}.json">This record as JSON</a></p>')
-        return self.page(r["name"], "\n".join(parts), r.get("tldr", ""), self.jsonld(r), self.url(r))
+            side.append(f'<p class="meta stack"><a href="/suggest/?record={e(r["id"])}">Suggest a correction</a>'
+                        f'<a href="/api/v1/records/{e(self.slugs[r["id"]])}.json">This record as data</a></p>')
+        if not parts:
+            parts.append('<p class="meta">No sourced statements yet. The sources in the margin are where this record comes from.</p>')
+        body = ('<header class="record-head">' + "\n".join(head) + '</header><div class="record-grid"><div class="record-main">'
+                + "\n".join(parts) + '</div><aside class="record-side" aria-label="About this record">' + "\n".join(side) + "</aside></div>")
+        return self.page(r["name"], body, r.get("tldr", ""), self.jsonld(r), self.url(r))
 
     def trust_panel(self, r: dict) -> str:
         """How this page was made, in plain words: who wrote the summary, how many sources, what is checked, and
@@ -386,16 +399,25 @@ Data {e(self.s.get('licence_data', ''))} · code {e(self.s.get('licence_code', '
         return self.page(km["plural"], body, f"{km['plural']} in the {self.s.get('title', '')}", path=f"/{km['path']}/")
 
     def home(self, groups: dict) -> str:
-        cards = "".join(f'<a class="card" href="/{e(self.kind_meta(k)["path"])}/"><span class="n">{len(v)}</span><span class="l">{e(self.kind_meta(k)["plural"])}</span></a>'
-                        for k, v in groups.items())
-        body = (f"<h1>{e(self.s.get('title', ''))}</h1><p class=\"lede\">{e(self.s.get('tagline', ''))}</p>{self.banner()}"
-                f'<label for="site-search" class="meta">Search everything</label>'
+        legend = "".join(f'<li><a href="/{e(self.kind_meta(k)["path"])}/">{self.key(k)}<span class="lg-name">{e(self.kind_meta(k)["plural"])}</span>'
+                         f'<span class="lg-n">{len(v)}</span></a></li>' for k, v in groups.items())
+        recent = "".join(f'<li><a href="{e(self.url(c["record"]))}">{e(c["record"]["name"])}</a>'
+                         f'<span class="meta">{self.key(c["record"]["kind"])}{e(self.kind_meta(c["record"]["kind"])["label"])}, checked {e(c["asOf"])}</span></li>'
+                         for c in self.change_list()[:6])
+        body = (f'<section class="plate"><div class="plate-main"><h1 class="atlas-title">{e(self.s.get("title", ""))}</h1>'
+                f'<p class="lede">{e(self.s.get("tagline", ""))}</p>'
+                f'<label for="site-search" class="field-label">Search the atlas</label>'
                 f'<input id="site-search" type="search" data-index="/api/v1/index.json" placeholder="Try: sound therapy, CBT, trial">'
-                f'<ul id="search-results" class="results"></ul><h2>Browse</h2><div class="grid">{cards}</div>'
-                f'<h2>How this works</h2><ul><li>Every statement links to a primary source, with a short verbatim quote where it states a finding.</li>'
-                f'<li>Automated checks run every night: cited papers are matched to their claims, quotes are found in the source, trial statuses are compared with the registry, and stale records are flagged.</li>'
-                f'<li>Changes found overnight are proposed, not applied; a person approves each one.</li></ul>'
-                f'<p><a href="/graph/">Explore the graph</a> · <a href="/about/">Method and licence</a></p>')
+                f'<ul id="search-results" class="results"></ul>{self.banner()}</div>'
+                f'<aside class="legend-panel" aria-label="What this atlas holds"><h2>In this atlas</h2><ul class="legend-list">{legend}</ul>'
+                f'<p class="plate-foot">Re-checked every night. Last built <span class="nowrap">{e(self.today)}</span>.</p></aside></section>'
+                f'<section class="method"><h2>How every page is checked</h2><ul class="checks">'
+                f'<li><strong>Sourced.</strong> Every statement links to a primary source, with a short quote where it states a finding.</li>'
+                f'<li><strong>Re-checked nightly.</strong> Quotes are found again in their source, trial statuses are compared with the registry, and stale records are flagged.</li>'
+                f'<li><strong>Approved by a person.</strong> Changes found overnight are proposed, never applied, until someone approves them.</li></ul>'
+                f'<p class="links"><a href="/graph/">Explore the graph</a><a href="/about/">Method and licence</a></p></section>'
+                + (f'<section class="recent"><h2>Recently checked</h2><ul class="recent-list">{recent}</ul>'
+                   f'<p class="links"><a href="/changes/">All recent changes</a></p></section>' if recent else ""))
         return self.page(self.s.get("title", "Knowledge graph"), body, self.s.get("tagline", ""), self.dataset_ld(), "/")
 
     def dataset_ld(self) -> dict:
@@ -1050,8 +1072,9 @@ def build_hub(hub_data: dict, out: Path, exports: Path | None, today: str) -> di
             shutil.rmtree(p) if p.is_dir() else p.unlink(missing_ok=True)
         prefix_section(target, sec["id"])
         for f in target.rglob("*.html"):
-            f.write_text(f.read_text(encoding="utf-8").replace('<footer class="site"><div class="wrap">',
-                         f'<footer class="site"><div class="wrap"><a href="/">{e(hub_data["title"])}: all sections</a> · ', 1), encoding="utf-8")
+            f.write_text(f.read_text(encoding="utf-8").replace('<footer class="site"><div class="wrap foot-grid">',
+                         f'<footer class="site"><p class="wrap foot-hub"><a href="/">{e(hub_data["title"])}: all sections</a></p>'
+                         '<div class="wrap foot-grid">', 1), encoding="utf-8")
         test_any = test_any or site.test
         analytics = analytics or bool(site.analytics)
         built.append({"id": sec["id"], "title": site.s.get("title", sec["id"]), "tagline": site.s.get("tagline", ""),
@@ -1059,23 +1082,66 @@ def build_hub(hub_data: dict, out: Path, exports: Path | None, today: str) -> di
                       "api": f"/{sec['id']}/api/v1/index.json", "test": site.test, "withheld": res["withheld"]})
     front_cfg = {"site": {"title": hub_data["title"], "tagline": hub_data["tagline"], "base_url": base, "test_site": test_any}}
     front = Site(front_cfg, [], set(), today)
-    cards = "".join(f'<li><a href="{e(b["url"])}"><strong>{e(b["title"])}</strong></a><br>{e(b["tagline"])}'
-                    f'<br><span class="meta">{b["records"]} records · <a href="{e(b["api"])}">data</a></span></li>' for b in built)
-    nav = "".join(f'<a href="{e(b["url"])}">{e(b["title"])}</a>' for b in built)
-    body = (f'<h1>{e(hub_data["title"])}</h1><p class="lede">{e(hub_data["tagline"])}</p>' + front.banner()
-            + f'<h2>Sections</h2><ul class="plain">{cards}</ul>'
-            + '<p class="meta">Every section uses the same open engine, standard codes and nightly checks, so links '
-              'between topics can be found. Data for AI tools: <a href="/llms.txt">llms.txt</a> · '
-              '<a href="/hub/sections.json">sections as data</a>.</p>')
+    # One search index across all topics: every section's own index, each entry labelled with its topic.
+    combined = []
+    for n, b in enumerate(built):
+        try:
+            recs = json.loads((out / b["id"] / "api" / "v1" / "index.json").read_text(encoding="utf-8")).get("records") or []
+        except (OSError, ValueError):
+            recs = []
+        for r in recs:
+            combined.append({**r, "kind_label": f'{b["title"]}, {str(r.get("kind_label") or "").lower()}', "topic": b["id"], "key": n % 8 + 1})
+    keys = {b["id"]: n % 8 + 1 for n, b in enumerate(built)}
+    # The Topics menu: every topic, on every page of the hub; scales to any number of topics.
+    menu = ('<details class="topics-menu"><summary>Topics</summary><div class="menu">'
+            + "".join(f'<a href="{e(b["url"])}"><i class="key k{keys[b["id"]]}" aria-hidden="true"></i>{e(b["title"])}</a>' for b in built)
+            + "</div></details>")
+    nav = menu
+    total = sum(b["records"] for b in built)
+    shown = built[:9]
+    cards = ("" if hub_data.get("topic_cards", True) is False else
+             '<section><h2>Explore a topic</h2><ul class="topic-list">'
+             + "".join(f'<li><a class="topic" href="{e(b["url"])}"><span class="topic-name"><i class="key k{keys[b["id"]]}" aria-hidden="true"></i>{e(b["title"])}</span>'
+                       f'<span class="topic-tag">{e(b["tagline"])}</span><span class="meta">{b["records"]} records</span></a></li>' for b in shown)
+             + "</ul>" + (f'<p class="meta">{len(built) - len(shown)} more in the Topics menu at the top of every page.</p>' if len(built) > len(shown) else "")
+             + "</section>")
+    recent = sorted(combined, key=lambda r: str(r.get("asOf") or ""), reverse=True)[:6]
+    recent_html = "".join(f'<li><a href="{e(r["url"])}">{e(r["name"])}</a><span class="meta"><i class="key k{r["key"]}" aria-hidden="true"></i>'
+                          f'{e(r["kind_label"])}, checked {e(r.get("asOf"))}</span></li>' for r in recent)
+    body = (f'<section class="plate"><div class="plate-main"><h1 class="atlas-title">{e(hub_data["title"])}</h1>'
+            f'<p class="lede">{e(hub_data["tagline"])}</p>'
+            '<label for="site-search" class="field-label">Search all topics</label>'
+            '<input id="site-search" type="search" data-index="/hub/index.json" placeholder="Try: sound therapy, inflammation, trial">'
+            '<ul id="search-results" class="results"></ul>' + front.banner() + '</div>'
+            '<aside class="legend-panel" aria-label="Topics"><h2>Topics</h2><ul class="legend-list">'
+            + "".join(f'<li><a href="{e(b["url"])}"><i class="key k{keys[b["id"]]}" aria-hidden="true"></i>'
+                      f'<span class="lg-name">{e(b["title"])}</span><span class="lg-n">{b["records"]}</span></a></li>' for b in built)
+            + f'</ul><p class="plate-foot">{total} records across {len(built)} topics. Re-checked every night.</p></aside></section>'
+            + cards
+            + '<section class="method"><h2>How every page is checked</h2><ul class="checks">'
+              '<li><strong>Sourced.</strong> Every statement links to a primary source, with a short quote where it states a finding.</li>'
+              '<li><strong>Re-checked nightly.</strong> Quotes are found again in their source, trial statuses are compared with the registry, and stale records are flagged.</li>'
+              '<li><strong>Approved by a person.</strong> Changes found overnight are proposed, never applied, until someone approves them.</li></ul></section>'
+            + (f'<section class="recent"><h2>Recently checked across topics</h2><ul class="recent-list">{recent_html}</ul></section>' if recent_html else "")
+            + '<p class="meta">Every topic uses the same open engine, standard codes and nightly checks, so links '
+              'between topics can be found. Data for AI tools: <a href="/llms.txt">llms.txt</a>, '
+              '<a href="/hub/sections.json">topics as data</a>.</p>')
+    # Every section page gets the Topics menu first in its top bar.
+    for b in built:
+        for f in (out / b["id"]).rglob("*.html"):
+            t = f.read_text(encoding="utf-8")
+            f.write_text(t.replace('<nav class="top" aria-label="Main">', '<nav class="top" aria-label="Main">' + menu, 1), encoding="utf-8")
+
     def chrome(page: str) -> str:
         page = re.sub(r'<nav class="top" aria-label="Main">.*?</nav>', f'<nav class="top" aria-label="Main">{nav}</nav>', page, count=1, flags=re.S)
         return re.sub(r'<footer class="site">.*?</footer>', '<footer class="site"><div class="wrap">Not medical advice. Every statement '
-                      'links to its source. Each section has its own disclaimer, privacy and corrections pages.</div></footer>',
+                      'links to its source. Each topic has its own disclaimer, privacy and corrections pages.</div></footer>',
                       page, count=1, flags=re.S)
     (out / "index.html").write_text(chrome(front.page(hub_data["title"], body, hub_data["tagline"], path="/")), encoding="utf-8")
     (out / "404.html").write_text(chrome(front.page("Not found", '<h1>Page not found</h1><p><a href="/">Back to the start</a></p>')),
                                   encoding="utf-8")
     (out / "hub").mkdir()
+    (out / "hub" / "index.json").write_text(json.dumps({"built": today, "records": combined}, ensure_ascii=False), encoding="utf-8")
     (out / "hub" / "sections.json").write_text(json.dumps({"title": hub_data["title"], "built": today,
                                                           "main": hub_data.get("legacy_root") or (built[0]["id"] if built else None),
                                                           "sections": built},

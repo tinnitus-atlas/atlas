@@ -24,7 +24,7 @@ from kgkit.common import Http
 
 from . import engine, store
 
-VERSION = "0.5.4"
+VERSION = "0.5.5"
 UI = Path(__file__).resolve().parent / "ui"
 TOKEN = secrets.token_urlsafe(24)
 CONTROL = secrets.token_urlsafe(24)    # for the app's starter only; written to control.json in the app's folder
