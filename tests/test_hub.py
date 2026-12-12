@@ -105,3 +105,15 @@ def test_section_pages_link_back_to_the_hub(tmp_path):
     out = build(tmp_path)
     page = (out / "visceral-fat" / "index.html").read_text()
     assert '<a href="/">Test hub: all sections</a>' in page
+
+
+def test_hub_home_searches_all_topics_and_every_page_has_the_topics_menu(tmp_path):
+    out = build(tmp_path)
+    idx = json.loads((out / "hub" / "index.json").read_text())["records"]
+    assert idx and all(r["url"].startswith(("/tinnitus/", "/visceral-fat/")) for r in idx)
+    assert idx[0]["kind_label"].startswith(("Tinnitus", "Visceral"))
+    front = (out / "index.html").read_text()
+    assert 'data-index="/hub/index.json"' in front and "Explore a topic" in front and "Recently checked across topics" in front
+    assert front.count('class="topics-menu"') == 1
+    section = (out / "tinnitus" / "index.html").read_text()
+    assert section.count('class="topics-menu"') == 1 and 'href="/visceral-fat/"' in section
