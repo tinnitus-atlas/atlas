@@ -92,8 +92,15 @@ def test_no_private_terms_in_recent_commit_messages():
                          capture_output=True, text=True)
     if out.returncode != 0:
         pytest.skip("no git history available")
+    # On pull requests GitHub tests a temporary merge commit ("Merge <sha> into <sha>") whose author is the account
+    # that opened the pull request. That commit never reaches main (pull requests are merged by rebase), so only its
+    # message is checked; every real commit is checked in full.
+    on_pr = os.environ.get("GITHUB_EVENT_NAME") == "pull_request"
+    temp_merge = re.compile(r"^Merge [0-9a-f]{40} into [0-9a-f]{40}\s*$")
     bad = []
-    for rec in out.stdout.split("\x01"):
-        if rec.strip() and any(p.search(rec) for p in every + text_only):
-            bad.append(rec.strip().split("\x00", 1)[0][:8])
+    for n, rec in enumerate(r for r in out.stdout.split("\x01") if r.strip()):
+        sha, name, email, body = (rec.strip().split("\x00") + ["", "", ""])[:4]
+        checked = body if (n == 0 and on_pr and temp_merge.match(body.strip())) else rec
+        if any(p.search(checked) for p in every + text_only):
+            bad.append(sha[:8])
     assert not bad, "private terms in commits: " + ", ".join(bad)
