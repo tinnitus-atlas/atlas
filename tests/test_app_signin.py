@@ -71,3 +71,10 @@ def test_every_automation_signs_in_as_the_app():
         steps = [s for j in wf["jobs"].values() for s in j.get("steps", [])]
         assert any(s.get("id") == "app" for s in steps), name
         assert "steps.app.outputs.token ||" in text, name
+
+
+def test_shipit_rebases_ordinary_prs_and_squashes_review_runs():
+    src = (ROOT / "kgkit" / "shipit.py").read_text()
+    i = src.index('"merge_method": "squash"')
+    block = src[i - 400:i + 400]
+    assert '"merge_method": "rebase"' in block and "if review" in block

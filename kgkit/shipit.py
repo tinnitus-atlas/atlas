@@ -609,9 +609,12 @@ def ship_one(gh: Repo, n: int, default_branch: str, bot: str, change: tuple | No
                 gh.comment(n, f"<!-- ship-it note={key} -->\n{NOTES['updatefailed']}")
     elif action == "merge":
         try:
-            res = call("PUT", f"/repos/{gh.repo}/pulls/{n}/merge", gh.write,
-                       {"merge_method": "squash", "sha": detail, "commit_title": f"{pr['title']} (#{n})",
-                        "commit_message": "Merged by Ship it after the owner's approval."})
+            # Review runs are squashed into one commit. Every other pull request is rebased, so its commits keep their
+            # own author: a squash would credit the account that opened the pull request.
+            body = ({"merge_method": "squash", "sha": detail, "commit_title": f"{pr['title']} (#{n})",
+                     "commit_message": "Merged by Ship it after the owner's approval."} if review
+                    else {"merge_method": "rebase", "sha": detail})
+            res = call("PUT", f"/repos/{gh.repo}/pulls/{n}/merge", gh.write, body)
         except RuntimeError as e:
             summary.append(f"#{n}: merge refused ({e})")
             if call("GET", f"/repos/{gh.repo}/pulls/{n}", gh.read).get("merged"):
