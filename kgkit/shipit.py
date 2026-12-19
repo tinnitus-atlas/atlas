@@ -75,7 +75,8 @@ def ticked(body: str | None) -> bool:
 
 
 def is_review_pr(pr: dict, bot: str) -> bool:
-    return pr["user"]["login"] == bot and pr["title"].startswith("Nightly proposals")
+    """`bot` is the trusted review author, or several separated by commas (the bot account and the site's app)."""
+    return pr["user"]["login"] in {b.strip() for b in bot.split(",") if b.strip()} and pr["title"].startswith("Nightly proposals")
 
 
 def fingerprint(base_ref: str, compare: dict, skip_records: bool | str = False) -> str | None:
@@ -644,6 +645,7 @@ def run() -> int:
             print(f"Could not read the relayed edit ({e}); nothing approved from it.")
     write, app_login = app_token(repo, os.environ["SHIPIT_APP_ID"], os.environ["SHIPIT_APP_KEY"])
     gh = Repo(repo, read, write, app_login)
+    bot = ",".join(filter(None, (bot, app_login)))   # review runs are opened by the bot account or, since app sign-in, by the app
     default_branch = call("GET", f"/repos/{repo}", read)["default_branch"]
     numbers = [p["number"] for p in pages(f"/repos/{repo}/pulls?state=open", read) if ticked(p.get("body"))]
     if change and change[0] not in numbers:

@@ -24,6 +24,12 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: "3.12"
+      - name: Sign in as the site's app (fresh one-hour key; no stored personal key needed)
+        id: app
+        env:
+          SHIPIT_APP_ID: ${{ vars.SHIPIT_APP_ID }}
+          SHIPIT_APP_KEY: ${{ secrets.SHIPIT_APP_KEY }}
+        run: python3 -m kgkit.app_signin
       - run: pip install -r requirements.txt
       - run: git clone --depth 1 --branch v4.4.6 https://github.com/biolink/biolink-model /tmp/biolink-model
       - name: Check the nightly token
@@ -41,12 +47,12 @@ jobs:
       - name: Nightly run
         id: nightly
         env:
-          GH_TOKEN: ${{ secrets.NIGHTLY_TOKEN || github.token }}
+          GH_TOKEN: ${{ steps.app.outputs.token || secrets.NIGHTLY_TOKEN || github.token }}
           BIOLINK_DIR: /tmp/biolink-model
           REVIEW_WEEKDAY: monday
           SYNC_ON_OPEN: "1"
           REVIEW_OWNER: ${{ vars.REVIEW_OWNER }}
-          REVIEW_BOT: ${{ vars.REVIEW_BOT }}
+          REVIEW_BOT: ${{ steps.app.outputs.login || vars.REVIEW_BOT }}
           FORCE_PROPOSALS: ${{ github.event_name == 'workflow_dispatch' }}
           # Summary check (kgkit/summary_check.py): an independent model; inactive while these are empty.
           CHECKER_BASE_URL: ${{ vars.CHECKER_BASE_URL }}
@@ -65,7 +71,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           EVENT: ${{ github.event_name }}
-          REVIEW_BOT: ${{ vars.REVIEW_BOT }}
+          REVIEW_BOT: ${{ steps.app.outputs.login || vars.REVIEW_BOT }}
           SHIPIT_APP_LOGIN: ${{ vars.SHIPIT_APP_LOGIN }}
         run: |
           if [ "$(date -u +%A)" = "Monday" ] || [ "$EVENT" = "workflow_dispatch" ]; then
