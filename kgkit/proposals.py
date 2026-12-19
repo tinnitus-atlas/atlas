@@ -114,6 +114,27 @@ GROUPS = [("tick", "Recommended: tick", "Already ticked when the screener is sur
           (None, "Not screened", "")]
 
 
+MAX_REVIEW_CHARS = 60000     # GitHub refuses pull request text over 65,536 characters
+
+
+def fit_review(props: list[dict], limit: int = MAX_REVIEW_CHARS) -> tuple[list[dict], list[dict]]:
+    """(kept, held): the review text stays under GitHub's limit. Requested items go first, then the highest scores;
+    the order shown stays by score. Held items wait in the suggestions archive for the next run."""
+    if len(to_markdown(props)) <= limit:
+        return props, []
+    ranked = sorted(props, key=lambda p: (not p.get("requested"), -(p.get("screen") or {}).get("score", 0)))
+    lo, hi = 0, len(ranked)              # largest prefix that fits
+    while lo < hi:
+        mid = (lo + hi + 1) // 2
+        if len(to_markdown(ranked[:mid])) <= limit:
+            lo = mid
+        else:
+            hi = mid - 1
+    kept = ranked[:lo]
+    kept_ids = {id(p) for p in kept}
+    return [p for p in props if id(p) in kept_ids], [p for p in props if id(p) not in kept_ids]
+
+
 def to_markdown(props: list[dict]) -> str:
     """One short block per item (title, recommendation, the two boxes) with the details folded away, grouped so the
     recommended items come first. Item headings stay "## <number>. <claim>": the apply step reads them."""
@@ -231,10 +252,13 @@ def run(records: list[dict], cfg: dict, reports_dir, seen: set[str] | None = Non
         if p.get("requested"):
             sc = p.setdefault("screen", {})
             sc.update({"pre_ticked": True, "recommendation": "tick", "reason": "Requested from the suggestions archive"})
+    # GitHub refuses pull request text over 65,536 characters. Requested items go first, then by score; the rest wait
+    # in the suggestions archive for the next run (and can be approved there at any time).
+    props, held = fit_review(props)
     auto = set((cfg.get("proposals") or {}).get("auto_apply_sources") or [])
     for p in props:
         p["auto_apply"] = p["origin"] in auto and p["type"] == "update"
-    report = {"check": "proposals", "count": len(props), "auto_apply": sum(p["auto_apply"] for p in props),
+    report = {"check": "proposals", "count": len(props), "held_for_next_run": len(held), "auto_apply": sum(p["auto_apply"] for p in props),
               "already_reviewed_skipped": suppressed, "waiting_in_open_review": waiting_elsewhere, "repeats": repeats,
               "parked_waiting": parked_waiting, "parked_due": len(due),
               "pre_ticked": sum(1 for p in props if (p.get("screen") or {}).get("pre_ticked")),
