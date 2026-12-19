@@ -15,7 +15,13 @@ jobs:
         id: expiry
         env:
           NIGHTLY_TOKEN: ${{ secrets.NIGHTLY_TOKEN }}
+          APP_SET: ${{ vars.SHIPIT_APP_ID != '' }}
         run: |
+          if [ "${APP_SET:-}" = "true" ]; then
+            # Automations sign in as the site's app with a fresh one-hour key; the personal key is only a fallback.
+            echo "NIGHTLY_TOKEN expires: not-needed (app sign-in)"
+            exit 0
+          fi
           if [ -z "${NIGHTLY_TOKEN:-}" ]; then
             echo "NIGHTLY_TOKEN expires: not-configured"
             echo "::warning title=NIGHTLY_TOKEN missing::NIGHTLY_TOKEN is not configured, so the nightly cannot open proposals pull requests as the trusted bot."
