@@ -1,0 +1,608 @@
+{
+  "generated": "2026-12-19T17:08:42+00:00",
+  "check": "feeds",
+  "trials": {
+    "status": "ok",
+    "since": "2026-11-19",
+    "candidates": [
+      {
+        "nct": "NCT07515482",
+        "title": "Manual Acupuncture for Acute Primary Tinnitus",
+        "status": "recruiting",
+        "phase": "na",
+        "sponsor": "Dan Bing",
+        "last_update": "2026-12-18",
+        "url": "https://clinicaltrials.gov/study/NCT07515482"
+      },
+      {
+        "nct": "NCT08002215",
+        "title": "Low Power Hearing Aids as a Treatment for Tinnitus and Speech-in-noise Difficulty in Veterans With a Normal Hearing Test",
+        "status": "not_yet_recruiting",
+        "phase": "na",
+        "sponsor": "VA Office of Research and Development",
+        "last_update": "2026-12-18",
+        "url": "https://clinicaltrials.gov/study/NCT08002215"
+      },
+      {
+        "nct": "NCT08000577",
+        "title": "Pulsed Radiofrequency of the Stellate Ganglion for Chronic Tinnitus",
+        "status": "not_yet_recruiting",
+        "phase": "na",
+        "sponsor": "Estefania Romero Serrano, MD, PhD",
+        "last_update": "2026-12-17",
+        "url": "https://clinicaltrials.gov/study/NCT08000577"
+      },
+      {
+        "nct": "NCT07988175",
+        "title": "Effects of Hypnosis on Speech Understanding in Adults With Tinnitus",
+        "status": "not_yet_recruiting",
+        "phase": "na",
+        "sponsor": "Hopital La Musse",
+        "last_update": "2026-12-11",
+        "url": "https://clinicaltrials.gov/study/NCT07988175"
+      },
+      {
+        "nct": "NCT07731230",
+        "title": "Biomodulator Patch for Subjective Tinnitus",
+        "status": "completed",
+        "phase": "na",
+        "sponsor": "Murat Erinç",
+        "last_update": "2026-12-11",
+        "url": "https://clinicaltrials.gov/study/NCT07731230"
+      },
+      {
+        "nct": "NCT07158034",
+        "title": "Investigating EEG as a Biomarker for Tinnitus Improvement After Bimodal Stimulation",
+        "status": "active_not_recruiting",
+        "phase": "na",
+        "sponsor": "University of Minnesota",
+        "last_update": "2026-12-10",
+        "url": "https://clinicaltrials.gov/study/NCT07158034"
+      },
+      {
+        "nct": "NCT06726928",
+        "title": "SiREX-Stent for the Treatment of SymptOmatic Lateral VEnous Sinus Stenosis",
+        "status": "recruiting",
+        "phase": "na",
+        "sponsor": "Acandis GmbH",
+        "last_update": "2026-12-09",
+        "url": "https://clinicaltrials.gov/study/NCT06726928"
+      },
+      {
+        "nct": "NCT07711249",
+        "title": "Clinical Benefit of Hearing Aid Tinnitus Feature on Tinnitus-Related Annoyance in Tinnitus Patients in Belgium",
+        "status": "recruiting",
+        "phase": null,
+        "sponsor": "Sonova AG",
+        "last_update": "2026-12-09",
+        "url": "https://clinicaltrials.gov/study/NCT07711249"
+      },
+      {
+        "nct": "NCT07983521",
+        "title": "Research on Acute Psycho-educational Interventions for Distress in Tinnitus - Targeting Early Acute Treatment",
+        "status": "not_yet_recruiting",
+        "phase": "na",
+        "sponsor": "University Hospital, Antwerp",
+        "last_update": "2026-12-09",
+        "url": "https://clinicaltrials.gov/study/NCT07983521"
+      },
+      {
+        "nct": "NCT06085885",
+        "title": "Tinnitus and Cochlear Implants",
+        "status": "enrolling_by_invitation",
+        "phase": null,
+        "sponsor": "University of Nottingham",
+        "last_update": "2026-12-09",
+        "url": "https://clinicaltrials.gov/study/NCT06085885"
+      },
+      {
+        "nct": "NCT07970391",
+        "title": "Exercise Effect on Life Quality in Tinniuts Older Patients With Vitamin-D Deficiency",
+        "status": "recruiting",
+        "phase": "na",
+        "sponsor": "Cairo University",
+        "last_update": "2026-12-08",
+        "url": "https://clinicaltrials.gov/study/NCT07970391"
+      },
+      {
+        "nct": "NCT06641999",
+        "title": "Evaluating How a Tinnitus Implant Affects Tinnitus Loudness in Adults With Chronic Tinnitus and Varying Levels of Hearing Loss",
+        "status": "active_not_recruiting",
+        "phase": "na",
+        "sponsor": "Cochlear",
+        "last_update": "2026-12-04",
+        "url": "https://clinicaltrials.gov/study/NCT06641999"
+      },
+      {
+        "nct": "NCT07777549",
+        "title": "A Study of the Safety and Efficacy of TRTL-913 in Healthy Volunteers (Part A) and in Adults With Tinnitus (Part B)",
+        "status": "recruiting",
+        "phase": "phase2",
+        "sponsor": "Tortugas Neuroscience, Inc.",
+        "last_update": "2026-12-04",
+        "url": "https://clinicaltrials.gov/study/NCT07777549"
+      },
+      {
+        "nct": "NCT07393880",
+        "title": "Bimodal Electrical-Sound Stimulation and Auditory Training for Chronic Tonal Tinnitus",
+        "status": "recruiting",
+        "phase": "na",
+        "sponsor": "University of Dublin, Trinity College",
+        "last_update": "2026-11-30",
+        "url": "https://clinicaltrials.gov/study/NCT07393880"
+      },
+      {
+        "nct": "NCT07092033",
+        "title": "Assessment of Customized Bimodal Stimulation for Tinnitus",
+        "status": "completed",
+        "phase": "na",
+        "sponsor": "University of Minnesota",
+        "last_update": "2026-11-30",
+        "url": "https://clinicaltrials.gov/study/NCT07092033"
+      },
+      {
+        "nct": "NCT07961525",
+        "title": "Comparison of Gingko Biloba Alone and Gingko Biloba Combined With Anti-oxidants in the Treatment of Tinnitus",
+        "status": "not_yet_recruiting",
+        "phase": "na",
+        "sponsor": "Pakistan Institute of Medical Sciences",
+        "last_update": "2026-11-27",
+        "url": "https://clinicaltrials.gov/study/NCT07961525"
+      },
+      {
+        "nct": "NCT07960667",
+        "title": "Temporal Interference (TI) Neuromodulation of Different Brain Regions for Chronic Subjective Tinnitus",
+        "status": "not_yet_recruiting",
+        "phase": "na",
+        "sponsor": "Ruijin Hospital",
+        "last_update": "2026-11-27",
+        "url": "https://clinicaltrials.gov/study/NCT07960667"
+      },
+      {
+        "nct": "NCT06776705",
+        "title": "Low-intensity TUS for Sleep Disturbances in Patients With Chronic Tinnitus",
+        "status": "enrolling_by_invitation",
+        "phase": "na",
+        "sponsor": "Chinese University of Hong Kong",
+        "last_update": "2026-11-27",
+        "url": "https://clinicaltrials.gov/study/NCT06776705"
+      },
+      {
+        "nct": "NCT07558837",
+        "title": "Fudan Tinnitus Doctor for Tinnitus Management",
+        "status": "completed",
+        "phase": "na",
+        "sponsor": "Eye & ENT Hospital of Fudan University",
+        "last_update": "2026-11-25",
+        "url": "https://clinicaltrials.gov/study/NCT07558837"
+      },
+      {
+        "nct": "NCT07950033",
+        "title": "A Study to Evaluate the Effects of the EMF Harmony Products on Health Parameters Associated With EMF Radiation Exposure",
+        "status": "active_not_recruiting",
+        "phase": "na",
+        "sponsor": "Life Harmony Energies, Inc.",
+        "last_update": "2026-11-20",
+        "url": "https://clinicaltrials.gov/study/NCT07950033"
+      }
+    ],
+    "off_topic_skipped": [
+      "NCT07994064"
+    ]
+  },
+  "papers": {
+    "status": "ok",
+    "since": "2026-11-19",
+    "candidates": [
+      {
+        "title": "Single‑cell RNA sequencing reveals microglial remodelling associated with the GLP‑1 receptor agonist exendin‑4 in noise‑induced tinnitus",
+        "doi": "10.3892/ijmm.2026.6069",
+        "pmid": "43136033",
+        "journal": "Int J Mol Med",
+        "published": "2026-12-04",
+        "url": "https://doi.org/10.3892/ijmm.2026.6069"
+      },
+      {
+        "title": "Clinical and Demographic Factors Associated With Treatment Response in a Tinnitus Clinical Trial",
+        "doi": "10.1097/mao.0000000000005126",
+        "pmid": "43074150",
+        "journal": "Otol Neurotol",
+        "published": "2026-11-19",
+        "url": "https://doi.org/10.1097/mao.0000000000005126"
+      },
+      {
+        "title": "Turn the Volume Down, Please: Tinnitus and Hyperacusis",
+        "doi": "10.1016/j.otc.2026.11.009",
+        "pmid": "43193291",
+        "journal": "Otolaryngol Clin North Am",
+        "published": "2026-12-15",
+        "url": "https://doi.org/10.1016/j.otc.2026.11.009"
+      },
+      {
+        "title": "The Shared Pathophysiology of Tinnitus and Sound Hypersensitivity Disorders",
+        "doi": "10.1016/j.otc.2026.11.004",
+        "pmid": "43193292",
+        "journal": "Otolaryngol Clin North Am",
+        "published": "2026-12-16",
+        "url": "https://doi.org/10.1016/j.otc.2026.11.004"
+      },
+      {
+        "title": "The 'Hidden' Mental Distress of Tinnitus: A Lived Experience Narrative",
+        "doi": "10.1111/jpm.70230",
+        "pmid": "43190346",
+        "journal": "J Psychiatr Ment Health Nurs",
+        "published": "2026-12-15",
+        "url": "https://doi.org/10.1111/jpm.70230"
+      },
+      {
+        "title": "Circulating Endocannabinoid Levels Association With Tinnitus",
+        "doi": "10.1097/aud.0000000000001931",
+        "pmid": "43183212",
+        "journal": "Ear Hear",
+        "published": "2026-12-14",
+        "url": "https://doi.org/10.1097/aud.0000000000001931"
+      },
+      {
+        "title": "What Shapes Response to Sound Therapy for Tinnitus? A Narrative Review of the Evidence Since 2019",
+        "doi": "10.1016/j.otc.2026.10.004",
+        "pmid": "43180351",
+        "journal": "Otolaryngol Clin North Am",
+        "published": "2026-12-12",
+        "url": "https://doi.org/10.1016/j.otc.2026.10.004"
+      },
+      {
+        "title": "Pulsatile Tinnitus, Dizziness, and Venous Outflow Physiology: A Retrospective Cohort Study and a Proposed Otology-Led Diagnostic Pathway",
+        "doi": "10.3390/jcm15239441",
+        "pmid": "43175392",
+        "journal": "J Clin Med",
+        "published": "2026-12-01",
+        "url": "https://doi.org/10.3390/jcm15239441"
+      },
+      {
+        "title": "Migraine, Central Sensitization, and Tinnitus: What Is the Link?",
+        "doi": "10.1016/j.otc.2026.11.001",
+        "pmid": "43173085",
+        "journal": "Otolaryngol Clin North Am",
+        "published": "2026-12-11",
+        "url": "https://doi.org/10.1016/j.otc.2026.11.001"
+      },
+      {
+        "title": "Bimodal Neurostimulation for Tinnitus: Mechanisms, Devices, and Clinical Evidence",
+        "doi": "10.1016/j.otc.2026.11.008",
+        "pmid": "43173084",
+        "journal": "Otolaryngol Clin North Am",
+        "published": "2026-12-11",
+        "url": "https://doi.org/10.1016/j.otc.2026.11.008"
+      },
+      {
+        "title": "Neuromodulation for Tinnitus: Mechanistic Targets and Clinical Meaningfulness for Loudness and Suffering",
+        "doi": "10.1016/j.otc.2026.11.006",
+        "pmid": "43173083",
+        "journal": "Otolaryngol Clin North Am",
+        "published": "2026-12-11",
+        "url": "https://doi.org/10.1016/j.otc.2026.11.006"
+      },
+      {
+        "title": "Non-invasive stimulation of the greater occipital nerve paired with attention-demanding auditory perceptual learning for chronic tonal tinnitus: protocol for a double-blind, sham-controlled randomised controlled trial in Dublin, Ireland",
+        "doi": "10.1136/bmjopen-2026-119081",
+        "pmid": "43172756",
+        "journal": "BMJ Open",
+        "published": "2026-12-11",
+        "url": "https://doi.org/10.1136/bmjopen-2026-119081"
+      },
+      {
+        "title": "Speech-in-noise perception, cognitive performance, and auditory P300 responses in normal hearing young adults with and without chronic tinnitus",
+        "doi": "10.1016/j.heares.2026.109898",
+        "pmid": "43171994",
+        "journal": "Hear Res",
+        "published": "2026-12-08",
+        "url": "https://doi.org/10.1016/j.heares.2026.109898"
+      },
+      {
+        "title": "Infra-Annular and Facial Recess Approaches for Jugular Bulb Resurfacing in Pulsatile Tinnitus",
+        "doi": "10.1002/lary.71109",
+        "pmid": "43167223",
+        "journal": "Laryngoscope",
+        "published": "2026-12-10",
+        "url": "https://doi.org/10.1002/lary.71109"
+      },
+      {
+        "title": "[Tinnitus intensive program-Koblenz model]",
+        "doi": "10.1007/s00106-026-01836-z",
+        "pmid": "43164892",
+        "journal": "HNO",
+        "published": "2026-12-10",
+        "url": "https://doi.org/10.1007/s00106-026-01836-z"
+      },
+      {
+        "title": "New approaches to the management of tinnitus associated with temporomandibular and cervical dysfunction: a systematic review",
+        "doi": "10.23736/s1973-9087.26.09317-2",
+        "pmid": "43162367",
+        "journal": "Eur J Phys Rehabil Med",
+        "published": "2026-12-10",
+        "url": "https://doi.org/10.23736/s1973-9087.26.09317-2"
+      },
+      {
+        "title": "Association of &lt;i&gt;GDNF-AS1&lt;/i&gt; rs62360233 polymorphism with chronic tinnitus: a case-control study",
+        "doi": "10.1017/s0022215126106641",
+        "pmid": "43158374",
+        "journal": "J Laryngol Otol",
+        "published": "2026-12-09",
+        "url": "https://doi.org/10.1017/s0022215126106641"
+      },
+      {
+        "title": "Differentiating Tinnitus, Reactive Tinnitus, Recruitment, Sound Distortion (Dysacusis, Diplacusis) and Sound Hypersensitivity (Hyperacusis, Noxacusis, Misophonia, Phonophobia)",
+        "doi": "10.1016/j.otc.2026.11.005",
+        "pmid": "43154969",
+        "journal": "Otolaryngol Clin North Am",
+        "published": "2026-12-08",
+        "url": "https://doi.org/10.1016/j.otc.2026.11.005"
+      },
+      {
+        "title": "Cognitive Behavioral Therapy for Tinnitus: History and Update",
+        "doi": "10.1016/j.otc.2026.10.010",
+        "pmid": "43149442",
+        "journal": "Otolaryngol Clin North Am",
+        "published": "2026-12-07",
+        "url": "https://doi.org/10.1016/j.otc.2026.10.010"
+      },
+      {
+        "title": "Pharmacotherapy for the Treatment of Tinnitus",
+        "doi": "10.1016/j.otc.2026.11.002",
+        "pmid": "43149441",
+        "journal": "Otolaryngol Clin North Am",
+        "published": "2026-12-07",
+        "url": "https://doi.org/10.1016/j.otc.2026.11.002"
+      },
+      {
+        "title": "Nutritional metabolism regulation combined with percutaneous vagus nerve stimulation for the treatment of chronic subjective tinnitus: clinical application of personalised incisional music combined with nutritional health",
+        "doi": "10.1080/13813455.2026.2771419",
+        "pmid": "43142303",
+        "journal": "Arch Physiol Biochem",
+        "published": "2026-12-05",
+        "url": "https://doi.org/10.1080/13813455.2026.2771419"
+      },
+      {
+        "title": "A case of objective, debilitating venous pulsatile tinnitus diagnosed and successfully treated by catheter angiography that was initially missed with CTA and MRI imaging",
+        "doi": "10.1016/j.radcr.2026.10.031",
+        "pmid": "43140399",
+        "journal": "Radiol Case Rep",
+        "published": "2026-11-25",
+        "url": "https://doi.org/10.1016/j.radcr.2026.10.031"
+      },
+      {
+        "title": "From Algorithmic Promise to Clinical Trust: Artificial Intelligence in Tinnitus Care",
+        "doi": "10.1016/j.otc.2026.10.011",
+        "pmid": "43126796",
+        "journal": "Otolaryngol Clin North Am",
+        "published": "2026-12-02",
+        "url": "https://doi.org/10.1016/j.otc.2026.10.011"
+      },
+      {
+        "title": "Somatosensory Tinnitus: Recent Evidence, Diagnostic Controversies, and Clinical Implications",
+        "doi": "10.1016/j.otc.2026.10.012",
+        "pmid": "43126795",
+        "journal": "Otolaryngol Clin North Am",
+        "published": "2026-12-02",
+        "url": "https://doi.org/10.1016/j.otc.2026.10.012"
+      },
+      {
+        "title": "Clinical and Radiographic Outcomes of Fully Covered Versus Not Fully Covered Sigmoid Sinus Diverticulum in Venous Sinus Stenting for Pulsatile Tinnitus",
+        "doi": "10.1016/j.wneu.2026.125561",
+        "pmid": "43126317",
+        "journal": "World Neurosurg",
+        "published": "2026-12-02",
+        "url": "https://doi.org/10.1016/j.wneu.2026.125561"
+      },
+      {
+        "title": "Prevalence, Characteristics, and Associated Factors of Tinnitus in Lebanon, Jordan, and Syria: A Multinational Cross-Sectional Study",
+        "doi": "10.1007/s44197-026-00651-7",
+        "pmid": "43123437",
+        "journal": "J Epidemiol Glob Health",
+        "published": "2026-12-02",
+        "url": "https://doi.org/10.1007/s44197-026-00651-7"
+      },
+      {
+        "title": "Neuroinflammation and Tinnitus: Human Evidence and Clinical Implications",
+        "doi": "10.1016/j.otc.2026.10.009",
+        "pmid": "43119819",
+        "journal": "Otolaryngol Clin North Am",
+        "published": "2026-12-01",
+        "url": "https://doi.org/10.1016/j.otc.2026.10.009"
+      },
+      {
+        "title": "Early improvement of headache and pulsatile tinnitus after transverse sinus stenting for symptomatic stenosis",
+        "doi": "10.1016/j.jocn.2026.112454",
+        "pmid": "43118809",
+        "journal": "J Clin Neurosci",
+        "published": "2026-12-01",
+        "url": "https://doi.org/10.1016/j.jocn.2026.112454"
+      },
+      {
+        "title": "Braided vs Laser-Cut Stents in Venous Sinus Stenting for Pulsatile Tinnitus: A Systematic Review and Meta-Analysis",
+        "doi": "10.3174/ajnr.a9451",
+        "pmid": "42235962",
+        "journal": "AJNR Am J Neuroradiol",
+        "published": "2026-12-10",
+        "url": "https://doi.org/10.3174/ajnr.a9451"
+      },
+      {
+        "title": "Military and Veteran Cohorts for the Next Phase of Tinnitus Research",
+        "doi": "10.1007/s10162-026-01078-4",
+        "pmid": "43113859",
+        "journal": "J Assoc Res Otolaryngol",
+        "published": "2026-11-30",
+        "url": "https://doi.org/10.1007/s10162-026-01078-4"
+      },
+      {
+        "title": "Associations of coffee and tea consumption with the risk of tinnitus: A population-based study from the UK biobank",
+        "doi": "10.1016/j.amjoto.2026.104993",
+        "pmid": "43110859",
+        "journal": "Am J Otolaryngol",
+        "published": "2026-11-20",
+        "url": "https://doi.org/10.1016/j.amjoto.2026.104993"
+      },
+      {
+        "title": "A Clinician's Guide to Tinnitus and Sound Hypersensitivity Syndromes",
+        "doi": "10.1016/j.otc.2026.11.007",
+        "pmid": "43103890",
+        "journal": "Otolaryngol Clin North Am",
+        "published": "2026-11-27",
+        "url": "https://doi.org/10.1016/j.otc.2026.11.007"
+      },
+      {
+        "title": "Herbal Supplements and Nutraceuticals for Tinnitus Management",
+        "doi": "10.1016/j.otc.2026.10.003",
+        "pmid": "43103889",
+        "journal": "Otolaryngol Clin North Am",
+        "published": "2026-11-27",
+        "url": "https://doi.org/10.1016/j.otc.2026.10.003"
+      },
+      {
+        "title": "The Future of Tinnitus",
+        "doi": "10.1016/j.otc.2026.10.007",
+        "pmid": "43103888",
+        "journal": "Otolaryngol Clin North Am",
+        "published": "2026-11-27",
+        "url": "https://doi.org/10.1016/j.otc.2026.10.007"
+      },
+      {
+        "title": "Electric Stimulation for Tinnitus: Current Evidence and Future Directions",
+        "doi": "10.1016/j.otc.2026.10.005",
+        "pmid": "43103887",
+        "journal": "Otolaryngol Clin North Am",
+        "published": "2026-11-27",
+        "url": "https://doi.org/10.1016/j.otc.2026.10.005"
+      },
+      {
+        "title": "Effect of Steady Flow Amplitude on Hemodynamics at Transverse-Sigmoid Sinus Junction in Pulsatile Tinnitus",
+        "doi": "10.1002/ohn.70531",
+        "pmid": "43102899",
+        "journal": "Otolaryngol Head Neck Surg",
+        "published": "2026-11-27",
+        "url": "https://doi.org/10.1002/ohn.70531"
+      },
+      {
+        "title": "Structural Connectivity Differences in Tinnitus and Associations With Severity",
+        "doi": "10.1002/lary.71082",
+        "pmid": "43101906",
+        "journal": "Laryngoscope",
+        "published": "2026-11-27",
+        "url": "https://doi.org/10.1002/lary.71082"
+      },
+      {
+        "title": "Clinical Assessment of Tinnitus",
+        "doi": "10.1016/j.otc.2026.10.002",
+        "pmid": "43078704",
+        "journal": "Otolaryngol Clin North Am",
+        "published": "2026-11-24",
+        "url": "https://doi.org/10.1016/j.otc.2026.10.002"
+      },
+      {
+        "title": "Functional Neuroimaging in Tinnitus: Review of Recent Advances",
+        "doi": "10.1016/j.otc.2026.10.008",
+        "pmid": "43078703",
+        "journal": "Otolaryngol Clin North Am",
+        "published": "2026-11-24",
+        "url": "https://doi.org/10.1016/j.otc.2026.10.008"
+      },
+      {
+        "title": "Pulsatile Tinnitus: Diagnostic Evaluation, Otologic Management, and When to Refer",
+        "doi": "10.1016/j.otc.2026.10.006",
+        "pmid": "43078702",
+        "journal": "Otolaryngol Clin North Am",
+        "published": "2026-11-24",
+        "url": "https://doi.org/10.1016/j.otc.2026.10.006"
+      },
+      {
+        "title": "Tinnitus and Psychiatry",
+        "doi": "10.1016/j.otc.2026.10.001",
+        "pmid": "43078701",
+        "journal": "Otolaryngol Clin North Am",
+        "published": "2026-11-24",
+        "url": "https://doi.org/10.1016/j.otc.2026.10.001"
+      },
+      {
+        "title": "Sound-evoked facial movement and tinnitus distress: an exploratory secondary analysis",
+        "doi": "10.1007/s00405-026-10848-y",
+        "pmid": "43066750",
+        "journal": "Eur Arch Otorhinolaryngol",
+        "published": "2026-11-21",
+        "url": "https://doi.org/10.1007/s00405-026-10848-y"
+      },
+      {
+        "title": "Mapping the triple-network reorganization in tinnitus: an integrated multimodal MRI pathway to targetable core hubs",
+        "doi": "10.1093/braincomms/fcag475",
+        "pmid": "43178361",
+        "journal": "Brain Commun",
+        "published": "2026-12-03",
+        "url": "https://doi.org/10.1093/braincomms/fcag475"
+      },
+      {
+        "title": "Auditory cortical hemodynamic responses and their relationship to subjective tinnitus distress measured by functional near-infrared spectroscopy",
+        "doi": "10.1371/journal.pone.0364054",
+        "pmid": "43118205",
+        "journal": "PLoS One",
+        "published": "2026-12-01",
+        "url": "https://doi.org/10.1371/journal.pone.0364054"
+      },
+      {
+        "title": "Audiological manifestations of Fabry disease in South Korea: A single-center cohort study on hearing impairment and tinnitus",
+        "doi": "10.1371/journal.pone.0363212",
+        "pmid": "43077426",
+        "journal": "PLoS One",
+        "published": "2026-11-24",
+        "url": "https://doi.org/10.1371/journal.pone.0363212"
+      },
+      {
+        "title": "Multicentre electrophysiology reveals the limits of auditory prediction responses as biomarkers of chronic tinnitus",
+        "doi": "10.64898/2026.11.25.26368835",
+        "pmid": null,
+        "journal": null,
+        "published": "2026-11-26",
+        "url": "https://doi.org/10.64898/2026.11.25.26368835"
+      },
+      {
+        "title": "Potential Roles of Fibrinaloid Microclot Complexes in Inhibiting the Cochlear Microcirculation During the Development of Tinnitus",
+        "doi": "10.20944/preprints202508.1557.v2",
+        "pmid": null,
+        "journal": null,
+        "published": "2026-11-26",
+        "url": "https://doi.org/10.20944/preprints202508.1557.v2"
+      },
+      {
+        "title": "Frontoparietal Hyperconnectivity as a Single-Subject Neural Signature of Chronic Tinnitus",
+        "doi": "10.64898/2026.11.20.26368561",
+        "pmid": null,
+        "journal": null,
+        "published": "2026-11-23",
+        "url": "https://doi.org/10.64898/2026.11.20.26368561"
+      },
+      {
+        "title": "Harmonizing resting-state functional MRI data to increase sample size and to classify tinnitus brain connectivity",
+        "doi": "10.64898/2026.11.19.767894",
+        "pmid": null,
+        "journal": null,
+        "published": "2026-11-20",
+        "url": "https://doi.org/10.64898/2026.11.19.767894"
+      },
+      {
+        "title": "Mitragynine reduces symptoms of alcohol use disorder (and tinnitus) in a self-medication of rodents",
+        "doi": "10.64898/2026.11.19.767795",
+        "pmid": null,
+        "journal": null,
+        "published": "2026-11-19",
+        "url": "https://doi.org/10.64898/2026.11.19.767795"
+      }
+    ]
+  },
+  "devices": {
+    "status": "ok",
+    "since": "2026-09-20",
+    "product_codes": [
+      "KLW",
+      "QVN"
+    ],
+    "candidates": []
+  }
+}
