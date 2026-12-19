@@ -86,3 +86,8 @@ def test_review_text_fits_githubs_limit_requested_first():
         assert not any(p.get("requested") for p in held)
     small = props[:3]
     assert P.fit_review(small) == (small, [])
+def test_shipit_rebases_ordinary_prs_and_squashes_review_runs():
+    src = (ROOT / "kgkit" / "shipit.py").read_text()
+    i = src.index('"merge_method": "squash"')
+    block = src[i - 400:i + 400]
+    assert '"merge_method": "rebase"' in block and "if review" in block
