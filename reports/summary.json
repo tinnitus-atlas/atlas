@@ -1,0 +1,33 @@
+{
+  "generated": "2026-12-19T17:09:08+00:00",
+  "blocking": false,
+  "held_records": [],
+  "doi": {
+    "confirmed": 13,
+    "quote_unverifiable": 3,
+    "quote_ok": 5
+  },
+  "audit": {},
+  "factcheck": {
+    "high": 0,
+    "medium": 0,
+    "low": 4
+  },
+  "codes": {
+    "errors": 0,
+    "warnings": 1
+  },
+  "freshness": {
+    "critical_stale": 0,
+    "critical_records": 6,
+    "critical_stale_share": 0.0,
+    "breach": false
+  },
+  "new_trials": 20,
+  "new_papers": 50,
+  "new_devices": 0,
+  "proposals": 58,
+  "already_reviewed_skipped": 0,
+  "skipped_checks": [],
+  "unreachable": []
+}

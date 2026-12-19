@@ -1,0 +1,17 @@
+{
+  "generated": "2026-12-19T17:09:08+00:00",
+  "issues": [
+    {
+      "level": "warning",
+      "record": "tin:hearing-impairment",
+      "issue": "no exact MONDO code (close match: MONDO:0005365)",
+      "fix": "add the MONDO code when an exact term exists, so other topics link to this record"
+    }
+  ],
+  "counts": {
+    "errors": 0,
+    "warnings": 1
+  },
+  "blocking": false,
+  "configured": true
+}

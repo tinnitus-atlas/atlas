@@ -1,0 +1,24 @@
+{
+  "generated": "2026-12-19T17:09:10+00:00",
+  "check": "summary",
+  "model_family": "openai",
+  "checked": [],
+  "skipped": [],
+  "counts": {
+    "unclear": 7,
+    "no_source": 1,
+    "ok": 2
+  },
+  "cost_usd": 0.0,
+  "capped": false,
+  "flagged": [],
+  "unclear": [
+    "tin:aao-hns-guideline-2014",
+    "tin:bimodal-neuromodulation",
+    "tin:cbt",
+    "tin:hearing-impairment",
+    "tin:lenire",
+    "tin:sound-therapy-devices",
+    "tin:tinnitus"
+  ]
+}

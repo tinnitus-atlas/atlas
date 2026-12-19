@@ -1,0 +1,12 @@
+{
+  "generated": "2026-12-19T17:09:08+00:00",
+  "check": "freshness",
+  "records": 10,
+  "critical_records": 6,
+  "critical_stale": 0,
+  "critical_stale_share": 0.0,
+  "limit": 0.05,
+  "breach": false,
+  "stale": [],
+  "records_without_rule": []
+}
