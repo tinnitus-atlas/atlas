@@ -88,7 +88,7 @@ def test_no_private_material_of_any_kind():
 
 def test_no_private_terms_in_recent_commit_messages():
     every, text_only = load_terms()
-    out = subprocess.run(["git", "-C", str(ROOT), "log", "-50", "--format=%H%x00%an%x00%ae%x00%B%x01"],
+    out = subprocess.run(["git", "-C", str(ROOT), "log", "-50", "--format=%H%x00%an%x00%ae%x00%B%x00%cn%x00%ce%x01"],
                          capture_output=True, text=True)
     if out.returncode != 0:
         pytest.skip("no git history available")
@@ -100,6 +100,7 @@ def test_no_private_terms_in_recent_commit_messages():
     bad = []
     for n, rec in enumerate(r for r in out.stdout.split("\x01") if r.strip()):
         sha, name, email, body = (rec.strip().split("\x00") + ["", "", ""])[:4]
+        # The committer counts too: merging a pull request by hand on GitHub records the merging account as committer.
         checked = body if (n == 0 and on_pr and temp_merge.match(body.strip())) else rec
         if any(p.search(checked) for p in every + text_only):
             bad.append(sha[:8])
