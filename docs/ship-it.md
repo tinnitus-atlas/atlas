@@ -1,7 +1,7 @@
 # Ship it: one tick instead of babysitting a merge
 
 Tick **Ship it** in a pull request and walk away. The pull request is brought up to date with main, the tests run, and
-it is merged for you (squash). You get GitHub's usual notification when it is merged.
+it is merged for you (review runs as one commit; other changes with their own commits). You get GitHub's usual notification when it is merged.
 
 Privacy and security: the merge uses a GitHub App ("Ship it app") whose keys are minted for each run, expire after one
 hour, and are limited to this repository with contents and pull request access. The app's private key lives only in
