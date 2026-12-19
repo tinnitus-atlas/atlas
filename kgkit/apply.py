@@ -253,12 +253,14 @@ def trusted_default() -> str:
     every new site), else this repository's original accounts. A bot like github-actions[bot] is also matched in the
     form the GitHub command line reports it (app/github-actions)."""
     owner, bot = os.environ.get("REVIEW_OWNER", "").strip(), os.environ.get("REVIEW_BOT", "").strip()
-    if not (owner or bot):
+    app = os.environ.get("SHIPIT_APP_LOGIN", "").strip()   # the site's own app, which signs the automation in
+    if not (owner or bot or app):
         return TRUSTED_AUTHORS
-    names = [n for n in (owner, bot) if n]
-    if bot.endswith("[bot]"):
-        names.append("app/" + bot[: -len("[bot]")])
-    return ",".join(names)
+    names = [n for n in (owner, bot, app) if n]
+    for b in (bot, app):
+        if b.endswith("[bot]"):
+            names.append("app/" + b[: -len("[bot]")])
+    return ",".join(dict.fromkeys(names))
 
 
 def merged_proposal_prs(runner: Runner, limit: int = 30, section: dict | None = None) -> list[dict]:
