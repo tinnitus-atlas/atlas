@@ -339,6 +339,1199 @@
           "agentType": "automated_agent"
         }
       ]
+    },
+    {
+      "id": "tin:device-k133308",
+      "kind": "device",
+      "name": "TINNITUS SOUNDSUPPORT",
+      "tldr": "Draft record from a registry feed; summary still to be written.",
+      "asOf": "2026-12-19",
+      "sources": [
+        {
+          "url": "https://api.fda.gov/device/510k.json?search=k_number%3AK133308",
+          "label": "Registry entry"
+        }
+      ],
+      "facts": {
+        "fda_decision": {
+          "source": "https://api.fda.gov/device/510k.json?search=k_number%3AK133308",
+          "value": "Substantially Equivalent"
+        },
+        "fda_decision_date": {
+          "source": "https://api.fda.gov/device/510k.json?search=k_number%3AK133308",
+          "value": "2014-03-18"
+        },
+        "fda_product_code": {
+          "source": "https://api.fda.gov/device/510k.json?search=k_number%3AK133308",
+          "value": "KLW"
+        },
+        "fda_submission_number": {
+          "source": "https://api.fda.gov/device/510k.json?search=k_number%3AK133308",
+          "value": "K133308"
+        }
+      },
+      "relations": [
+        {
+          "predicate": "related_to",
+          "object": "tin:tinnitus",
+          "knowledgeLevel": "not_provided",
+          "agentType": "manual_validation_of_automated_agent"
+        }
+      ]
+    },
+    {
+      "id": "tin:device-k140845",
+      "kind": "device",
+      "name": "LEVO TINNITUS MASKING SOFTWARE DEVICE",
+      "tldr": "Draft record from a registry feed; summary still to be written.",
+      "asOf": "2026-12-19",
+      "sources": [
+        {
+          "url": "https://api.fda.gov/device/510k.json?search=k_number%3AK140845",
+          "label": "Registry entry"
+        }
+      ],
+      "facts": {
+        "fda_decision": {
+          "source": "https://api.fda.gov/device/510k.json?search=k_number%3AK140845",
+          "value": "Substantially Equivalent"
+        },
+        "fda_decision_date": {
+          "source": "https://api.fda.gov/device/510k.json?search=k_number%3AK140845",
+          "value": "2014-07-18"
+        },
+        "fda_product_code": {
+          "source": "https://api.fda.gov/device/510k.json?search=k_number%3AK140845",
+          "value": "KLW"
+        },
+        "fda_submission_number": {
+          "source": "https://api.fda.gov/device/510k.json?search=k_number%3AK140845",
+          "value": "K140845"
+        }
+      },
+      "relations": [
+        {
+          "predicate": "related_to",
+          "object": "tin:tinnitus",
+          "knowledgeLevel": "not_provided",
+          "agentType": "manual_validation_of_automated_agent"
+        }
+      ]
+    },
+    {
+      "id": "tin:device-k150065",
+      "kind": "device",
+      "name": "SoundCure Serenade Tinnitus Treatment System",
+      "tldr": "Draft record from a registry feed; summary still to be written.",
+      "asOf": "2026-12-19",
+      "sources": [
+        {
+          "url": "https://api.fda.gov/device/510k.json?search=k_number%3AK150065",
+          "label": "Registry entry"
+        }
+      ],
+      "facts": {
+        "fda_decision": {
+          "source": "https://api.fda.gov/device/510k.json?search=k_number%3AK150065",
+          "value": "Substantially Equivalent"
+        },
+        "fda_decision_date": {
+          "source": "https://api.fda.gov/device/510k.json?search=k_number%3AK150065",
+          "value": "2015-04-13"
+        },
+        "fda_product_code": {
+          "source": "https://api.fda.gov/device/510k.json?search=k_number%3AK150065",
+          "value": "KLW"
+        },
+        "fda_submission_number": {
+          "source": "https://api.fda.gov/device/510k.json?search=k_number%3AK150065",
+          "value": "K150065"
+        }
+      },
+      "relations": [
+        {
+          "predicate": "related_to",
+          "object": "tin:tinnitus",
+          "knowledgeLevel": "not_provided",
+          "agentType": "manual_validation_of_automated_agent"
+        }
+      ]
+    },
+    {
+      "id": "tin:device-k151558",
+      "kind": "device",
+      "name": "Desyncra for Tinnitus Therapy System, Desyncra for Tinnitus Pro System",
+      "tldr": "Draft record from a registry feed; summary still to be written.",
+      "asOf": "2026-12-19",
+      "sources": [
+        {
+          "url": "https://api.fda.gov/device/510k.json?search=k_number%3AK151558",
+          "label": "Registry entry"
+        }
+      ],
+      "facts": {
+        "fda_decision": {
+          "source": "https://api.fda.gov/device/510k.json?search=k_number%3AK151558",
+          "value": "Substantially Equivalent"
+        },
+        "fda_decision_date": {
+          "source": "https://api.fda.gov/device/510k.json?search=k_number%3AK151558",
+          "value": "2016-01-20"
+        },
+        "fda_product_code": {
+          "source": "https://api.fda.gov/device/510k.json?search=k_number%3AK151558",
+          "value": "KLW"
+        },
+        "fda_submission_number": {
+          "source": "https://api.fda.gov/device/510k.json?search=k_number%3AK151558",
+          "value": "K151558"
+        }
+      },
+      "relations": [
+        {
+          "predicate": "related_to",
+          "object": "tin:tinnitus",
+          "knowledgeLevel": "not_provided",
+          "agentType": "manual_validation_of_automated_agent"
+        }
+      ]
+    },
+    {
+      "id": "tin:device-k161331",
+      "kind": "device",
+      "name": "HyperSound Tinnitus Module",
+      "tldr": "Draft record from a registry feed; summary still to be written.",
+      "asOf": "2026-12-19",
+      "sources": [
+        {
+          "url": "https://api.fda.gov/device/510k.json?search=k_number%3AK161331",
+          "label": "Registry entry"
+        }
+      ],
+      "facts": {
+        "fda_decision": {
+          "source": "https://api.fda.gov/device/510k.json?search=k_number%3AK161331",
+          "value": "Substantially Equivalent"
+        },
+        "fda_decision_date": {
+          "source": "https://api.fda.gov/device/510k.json?search=k_number%3AK161331",
+          "value": "2016-08-23"
+        },
+        "fda_product_code": {
+          "source": "https://api.fda.gov/device/510k.json?search=k_number%3AK161331",
+          "value": "KLW"
+        },
+        "fda_submission_number": {
+          "source": "https://api.fda.gov/device/510k.json?search=k_number%3AK161331",
+          "value": "K161331"
+        }
+      },
+      "relations": [
+        {
+          "predicate": "related_to",
+          "object": "tin:tinnitus",
+          "knowledgeLevel": "not_provided",
+          "agentType": "manual_validation_of_automated_agent"
+        }
+      ]
+    },
+    {
+      "id": "tin:device-k161562",
+      "kind": "device",
+      "name": "Sound Options Tinnitus Treatment",
+      "tldr": "Draft record from a registry feed; summary still to be written.",
+      "asOf": "2026-12-19",
+      "sources": [
+        {
+          "url": "https://api.fda.gov/device/510k.json?search=k_number%3AK161562",
+          "label": "Registry entry"
+        }
+      ],
+      "facts": {
+        "fda_decision": {
+          "source": "https://api.fda.gov/device/510k.json?search=k_number%3AK161562",
+          "value": "Substantially Equivalent"
+        },
+        "fda_decision_date": {
+          "source": "https://api.fda.gov/device/510k.json?search=k_number%3AK161562",
+          "value": "2016-09-28"
+        },
+        "fda_product_code": {
+          "source": "https://api.fda.gov/device/510k.json?search=k_number%3AK161562",
+          "value": "KLW"
+        },
+        "fda_submission_number": {
+          "source": "https://api.fda.gov/device/510k.json?search=k_number%3AK161562",
+          "value": "K161562"
+        }
+      },
+      "relations": [
+        {
+          "predicate": "related_to",
+          "object": "tin:tinnitus",
+          "knowledgeLevel": "not_provided",
+          "agentType": "manual_validation_of_automated_agent"
+        }
+      ]
+    },
+    {
+      "id": "tin:device-k163094",
+      "kind": "device",
+      "name": "TinniLogic Mobile Tinnitus Management Device",
+      "tldr": "Draft record from a registry feed; summary still to be written.",
+      "asOf": "2026-12-19",
+      "sources": [
+        {
+          "url": "https://api.fda.gov/device/510k.json?search=k_number%3AK163094",
+          "label": "Registry entry"
+        }
+      ],
+      "facts": {
+        "fda_decision": {
+          "source": "https://api.fda.gov/device/510k.json?search=k_number%3AK163094",
+          "value": "Substantially Equivalent"
+        },
+        "fda_decision_date": {
+          "source": "https://api.fda.gov/device/510k.json?search=k_number%3AK163094",
+          "value": "2017-05-17"
+        },
+        "fda_product_code": {
+          "source": "https://api.fda.gov/device/510k.json?search=k_number%3AK163094",
+          "value": "KLW"
+        },
+        "fda_submission_number": {
+          "source": "https://api.fda.gov/device/510k.json?search=k_number%3AK163094",
+          "value": "K163094"
+        }
+      },
+      "relations": [
+        {
+          "predicate": "related_to",
+          "object": "tin:tinnitus",
+          "knowledgeLevel": "not_provided",
+          "agentType": "manual_validation_of_automated_agent"
+        }
+      ]
+    },
+    {
+      "id": "tin:device-k171243",
+      "kind": "device",
+      "name": "audifon Tinnitus-Module",
+      "tldr": "Draft record from a registry feed; summary still to be written.",
+      "asOf": "2026-12-19",
+      "sources": [
+        {
+          "url": "https://api.fda.gov/device/510k.json?search=k_number%3AK171243",
+          "label": "Registry entry"
+        }
+      ],
+      "facts": {
+        "fda_decision": {
+          "source": "https://api.fda.gov/device/510k.json?search=k_number%3AK171243",
+          "value": "Substantially Equivalent"
+        },
+        "fda_decision_date": {
+          "source": "https://api.fda.gov/device/510k.json?search=k_number%3AK171243",
+          "value": "2017-10-19"
+        },
+        "fda_product_code": {
+          "source": "https://api.fda.gov/device/510k.json?search=k_number%3AK171243",
+          "value": "KLW"
+        },
+        "fda_submission_number": {
+          "source": "https://api.fda.gov/device/510k.json?search=k_number%3AK171243",
+          "value": "K171243"
+        }
+      },
+      "relations": [
+        {
+          "predicate": "related_to",
+          "object": "tin:tinnitus",
+          "knowledgeLevel": "not_provided",
+          "agentType": "manual_validation_of_automated_agent"
+        }
+      ]
+    },
+    {
+      "id": "tin:device-k193303",
+      "kind": "device",
+      "name": "Tinnitus Sound Generator Module",
+      "tldr": "Draft record from a registry feed; summary still to be written.",
+      "asOf": "2026-12-19",
+      "sources": [
+        {
+          "url": "https://api.fda.gov/device/510k.json?search=k_number%3AK193303",
+          "label": "Registry entry"
+        }
+      ],
+      "facts": {
+        "fda_decision": {
+          "source": "https://api.fda.gov/device/510k.json?search=k_number%3AK193303",
+          "value": "Substantially Equivalent"
+        },
+        "fda_decision_date": {
+          "source": "https://api.fda.gov/device/510k.json?search=k_number%3AK193303",
+          "value": "2020-02-20"
+        },
+        "fda_product_code": {
+          "source": "https://api.fda.gov/device/510k.json?search=k_number%3AK193303",
+          "value": "KLW"
+        },
+        "fda_submission_number": {
+          "source": "https://api.fda.gov/device/510k.json?search=k_number%3AK193303",
+          "value": "K193303"
+        }
+      },
+      "relations": [
+        {
+          "predicate": "related_to",
+          "object": "tin:tinnitus",
+          "knowledgeLevel": "not_provided",
+          "agentType": "manual_validation_of_automated_agent"
+        }
+      ]
+    },
+    {
+      "id": "tin:device-k201370",
+      "kind": "device",
+      "name": "Multiflex Tinnitus Technology",
+      "tldr": "Draft record from a registry feed; summary still to be written.",
+      "asOf": "2026-12-19",
+      "sources": [
+        {
+          "url": "https://api.fda.gov/device/510k.json?search=k_number%3AK201370",
+          "label": "Registry entry"
+        }
+      ],
+      "facts": {
+        "fda_decision": {
+          "source": "https://api.fda.gov/device/510k.json?search=k_number%3AK201370",
+          "value": "Substantially Equivalent"
+        },
+        "fda_decision_date": {
+          "source": "https://api.fda.gov/device/510k.json?search=k_number%3AK201370",
+          "value": "2020-06-19"
+        },
+        "fda_product_code": {
+          "source": "https://api.fda.gov/device/510k.json?search=k_number%3AK201370",
+          "value": "KLW"
+        },
+        "fda_submission_number": {
+          "source": "https://api.fda.gov/device/510k.json?search=k_number%3AK201370",
+          "value": "K201370"
+        }
+      },
+      "relations": [
+        {
+          "predicate": "related_to",
+          "object": "tin:tinnitus",
+          "knowledgeLevel": "not_provided",
+          "agentType": "manual_validation_of_automated_agent"
+        }
+      ]
+    },
+    {
+      "id": "tin:device-k260413",
+      "kind": "device",
+      "name": "Levo Gen 2 Tinnitus Therapy System",
+      "tldr": "Draft record from a registry feed; summary still to be written.",
+      "asOf": "2026-12-19",
+      "sources": [
+        {
+          "url": "https://api.fda.gov/device/510k.json?search=k_number%3AK260413",
+          "label": "Registry entry"
+        }
+      ],
+      "facts": {
+        "fda_decision": {
+          "source": "https://api.fda.gov/device/510k.json?search=k_number%3AK260413",
+          "value": "Substantially Equivalent"
+        },
+        "fda_decision_date": {
+          "source": "https://api.fda.gov/device/510k.json?search=k_number%3AK260413",
+          "value": "2026-08-13"
+        },
+        "fda_product_code": {
+          "source": "https://api.fda.gov/device/510k.json?search=k_number%3AK260413",
+          "value": "KLW"
+        },
+        "fda_submission_number": {
+          "source": "https://api.fda.gov/device/510k.json?search=k_number%3AK260413",
+          "value": "K260413"
+        }
+      },
+      "relations": [
+        {
+          "predicate": "related_to",
+          "object": "tin:tinnitus",
+          "knowledgeLevel": "not_provided",
+          "agentType": "manual_validation_of_automated_agent"
+        }
+      ]
+    },
+    {
+      "id": "tin:device-k260614",
+      "kind": "device",
+      "name": "Tinnitus Therapy",
+      "tldr": "Draft record from a registry feed; summary still to be written.",
+      "asOf": "2026-12-19",
+      "sources": [
+        {
+          "url": "https://api.fda.gov/device/510k.json?search=k_number%3AK260614",
+          "label": "Registry entry"
+        }
+      ],
+      "facts": {
+        "fda_decision": {
+          "source": "https://api.fda.gov/device/510k.json?search=k_number%3AK260614",
+          "value": "Substantially Equivalent"
+        },
+        "fda_decision_date": {
+          "source": "https://api.fda.gov/device/510k.json?search=k_number%3AK260614",
+          "value": "2026-06-10"
+        },
+        "fda_product_code": {
+          "source": "https://api.fda.gov/device/510k.json?search=k_number%3AK260614",
+          "value": "KLW"
+        },
+        "fda_submission_number": {
+          "source": "https://api.fda.gov/device/510k.json?search=k_number%3AK260614",
+          "value": "K260614"
+        }
+      },
+      "relations": [
+        {
+          "predicate": "related_to",
+          "object": "tin:tinnitus",
+          "knowledgeLevel": "not_provided",
+          "agentType": "manual_validation_of_automated_agent"
+        }
+      ]
+    },
+    {
+      "id": "tin:trial-nct02615600",
+      "kind": "trial",
+      "name": "Daily Bitemporal Low-frequency Transcranial Random Noise Stimulation in Tinnitus (tRNS2-tin)",
+      "tldr": "Draft record from a registry feed; summary still to be written.",
+      "asOf": "2026-12-19",
+      "sources": [
+        {
+          "url": "https://clinicaltrials.gov/study/NCT02615600",
+          "label": "Registry entry"
+        }
+      ],
+      "xrefs": [
+        "CLINICALTRIALS:NCT02615600"
+      ],
+      "status": "completed",
+      "relations": [
+        {
+          "predicate": "studies_condition",
+          "object": "tin:tinnitus",
+          "knowledgeLevel": "not_provided",
+          "agentType": "manual_validation_of_automated_agent"
+        }
+      ]
+    },
+    {
+      "id": "tin:trial-nct03511807",
+      "kind": "trial",
+      "name": "Acoustic and Electrical Stimulation for the Treatment of Tinnitus",
+      "tldr": "Draft record from a registry feed; summary still to be written.",
+      "asOf": "2026-12-19",
+      "sources": [
+        {
+          "url": "https://clinicaltrials.gov/study/NCT03511807",
+          "label": "Registry entry"
+        }
+      ],
+      "xrefs": [
+        "CLINICALTRIALS:NCT03511807"
+      ],
+      "status": "active_not_recruiting",
+      "relations": [
+        {
+          "predicate": "studies_condition",
+          "object": "tin:tinnitus",
+          "knowledgeLevel": "not_provided",
+          "agentType": "manual_validation_of_automated_agent"
+        }
+      ]
+    },
+    {
+      "id": "tin:trial-nct04066348",
+      "kind": "trial",
+      "name": "TNF-α Treatment of Blast-Induced Tinnitus",
+      "tldr": "Draft record from a registry feed; summary still to be written.",
+      "asOf": "2026-12-19",
+      "sources": [
+        {
+          "url": "https://clinicaltrials.gov/study/NCT04066348",
+          "label": "Registry entry"
+        }
+      ],
+      "xrefs": [
+        "CLINICALTRIALS:NCT04066348"
+      ],
+      "status": "active_not_recruiting",
+      "relations": [
+        {
+          "predicate": "studies_condition",
+          "object": "tin:tinnitus",
+          "knowledgeLevel": "not_provided",
+          "agentType": "manual_validation_of_automated_agent"
+        }
+      ]
+    },
+    {
+      "id": "tin:trial-nct04661995",
+      "kind": "trial",
+      "name": "Notched Noise Therapy for Suppression of Tinnitus",
+      "tldr": "Draft record from a registry feed; summary still to be written.",
+      "asOf": "2026-12-19",
+      "sources": [
+        {
+          "url": "https://clinicaltrials.gov/study/NCT04661995",
+          "label": "Registry entry"
+        }
+      ],
+      "xrefs": [
+        "CLINICALTRIALS:NCT04661995"
+      ],
+      "status": "completed",
+      "relations": [
+        {
+          "predicate": "studies_condition",
+          "object": "tin:tinnitus",
+          "knowledgeLevel": "not_provided",
+          "agentType": "manual_validation_of_automated_agent"
+        }
+      ]
+    },
+    {
+      "id": "tin:trial-nct05245318",
+      "kind": "trial",
+      "name": "The CATT Trial: Cost-effectiveness of a Smartphone Application for Tinnitus Treatment",
+      "tldr": "Draft record from a registry feed; summary still to be written.",
+      "asOf": "2026-12-19",
+      "sources": [
+        {
+          "url": "https://clinicaltrials.gov/study/NCT05245318",
+          "label": "Registry entry"
+        }
+      ],
+      "xrefs": [
+        "CLINICALTRIALS:NCT05245318"
+      ],
+      "status": "completed",
+      "relations": [
+        {
+          "predicate": "studies_condition",
+          "object": "tin:tinnitus",
+          "knowledgeLevel": "not_provided",
+          "agentType": "manual_validation_of_automated_agent"
+        }
+      ]
+    },
+    {
+      "id": "tin:trial-nct05434637",
+      "kind": "trial",
+      "name": "Somatosensory Tinnitus RCT",
+      "tldr": "Draft record from a registry feed; summary still to be written.",
+      "asOf": "2026-12-19",
+      "sources": [
+        {
+          "url": "https://clinicaltrials.gov/study/NCT05434637",
+          "label": "Registry entry"
+        }
+      ],
+      "xrefs": [
+        "CLINICALTRIALS:NCT05434637"
+      ],
+      "status": "recruiting",
+      "relations": [
+        {
+          "predicate": "studies_condition",
+          "object": "tin:tinnitus",
+          "knowledgeLevel": "not_provided",
+          "agentType": "manual_validation_of_automated_agent"
+        }
+      ]
+    },
+    {
+      "id": "tin:trial-nct05650645",
+      "kind": "trial",
+      "name": "The Efficacy of Incobotulinum Toxin A Injections for Treatment of Tinnitus: a Randomized Controlled Trial",
+      "tldr": "Draft record from a registry feed; summary still to be written.",
+      "asOf": "2026-12-19",
+      "sources": [
+        {
+          "url": "https://clinicaltrials.gov/study/NCT05650645",
+          "label": "Registry entry"
+        }
+      ],
+      "xrefs": [
+        "CLINICALTRIALS:NCT05650645"
+      ],
+      "status": "completed",
+      "relations": [
+        {
+          "predicate": "studies_condition",
+          "object": "tin:tinnitus",
+          "knowledgeLevel": "not_provided",
+          "agentType": "manual_validation_of_automated_agent"
+        }
+      ]
+    },
+    {
+      "id": "tin:trial-nct05946577",
+      "kind": "trial",
+      "name": "Association Between Tinnitus and Hearing Loss in Locally Advanced Head and Neck Cancer Treated by Radiotherapy Alone or With Chemotherapy: a Prospective and Multicenter Study",
+      "tldr": "Draft record from a registry feed; summary still to be written.",
+      "asOf": "2026-12-19",
+      "sources": [
+        {
+          "url": "https://clinicaltrials.gov/study/NCT05946577",
+          "label": "Registry entry"
+        }
+      ],
+      "xrefs": [
+        "CLINICALTRIALS:NCT05946577"
+      ],
+      "status": "recruiting",
+      "relations": [
+        {
+          "predicate": "studies_condition",
+          "object": "tin:tinnitus",
+          "knowledgeLevel": "not_provided",
+          "agentType": "manual_validation_of_automated_agent"
+        }
+      ]
+    },
+    {
+      "id": "tin:trial-nct05963542",
+      "kind": "trial",
+      "name": "Efficacy of Online Acceptance and Commitment Therapy and Sound Therapy for Patients With Tinnitus and Insomnia",
+      "tldr": "Draft record from a registry feed; summary still to be written.",
+      "asOf": "2026-12-19",
+      "sources": [
+        {
+          "url": "https://clinicaltrials.gov/study/NCT05963542",
+          "label": "Registry entry"
+        }
+      ],
+      "xrefs": [
+        "CLINICALTRIALS:NCT05963542"
+      ],
+      "status": "completed",
+      "relations": [
+        {
+          "predicate": "studies_condition",
+          "object": "tin:tinnitus",
+          "knowledgeLevel": "not_provided",
+          "agentType": "manual_validation_of_automated_agent"
+        }
+      ]
+    },
+    {
+      "id": "tin:trial-nct06641999",
+      "kind": "trial",
+      "name": "Evaluating How a Tinnitus Implant Affects Tinnitus Loudness in Adults With Chronic Tinnitus and Varying Levels of Hearing Loss",
+      "tldr": "Draft record from a registry feed; summary still to be written.",
+      "asOf": "2026-12-19",
+      "sources": [
+        {
+          "url": "https://clinicaltrials.gov/study/NCT06641999",
+          "label": "Registry entry"
+        }
+      ],
+      "xrefs": [
+        "CLINICALTRIALS:NCT06641999"
+      ],
+      "status": "active_not_recruiting",
+      "relations": [
+        {
+          "predicate": "studies_condition",
+          "object": "tin:tinnitus",
+          "knowledgeLevel": "not_provided",
+          "agentType": "manual_validation_of_automated_agent"
+        }
+      ]
+    },
+    {
+      "id": "tin:trial-nct06646302",
+      "kind": "trial",
+      "name": "Residual Inhibition of 40 Hz Burst Sound in Tinnitus Patients",
+      "tldr": "Draft record from a registry feed; summary still to be written.",
+      "asOf": "2026-12-19",
+      "sources": [
+        {
+          "url": "https://clinicaltrials.gov/study/NCT06646302",
+          "label": "Registry entry"
+        }
+      ],
+      "xrefs": [
+        "CLINICALTRIALS:NCT06646302"
+      ],
+      "status": "completed",
+      "relations": [
+        {
+          "predicate": "studies_condition",
+          "object": "tin:tinnitus",
+          "knowledgeLevel": "not_provided",
+          "agentType": "manual_validation_of_automated_agent"
+        }
+      ]
+    },
+    {
+      "id": "tin:trial-nct06782308",
+      "kind": "trial",
+      "name": "Tinnitus Patient Preferences Survey",
+      "tldr": "Draft record from a registry feed; summary still to be written.",
+      "asOf": "2026-12-19",
+      "sources": [
+        {
+          "url": "https://clinicaltrials.gov/study/NCT06782308",
+          "label": "Registry entry"
+        }
+      ],
+      "xrefs": [
+        "CLINICALTRIALS:NCT06782308"
+      ],
+      "status": "completed",
+      "relations": [
+        {
+          "predicate": "studies_condition",
+          "object": "tin:tinnitus",
+          "knowledgeLevel": "not_provided",
+          "agentType": "manual_validation_of_automated_agent"
+        }
+      ]
+    },
+    {
+      "id": "tin:trial-nct07017998",
+      "kind": "trial",
+      "name": "External Therapy for Tinnitus Management",
+      "tldr": "Draft record from a registry feed; summary still to be written.",
+      "asOf": "2026-12-19",
+      "sources": [
+        {
+          "url": "https://clinicaltrials.gov/study/NCT07017998",
+          "label": "Registry entry"
+        }
+      ],
+      "xrefs": [
+        "CLINICALTRIALS:NCT07017998"
+      ],
+      "status": "recruiting",
+      "relations": [
+        {
+          "predicate": "studies_condition",
+          "object": "tin:tinnitus",
+          "knowledgeLevel": "not_provided",
+          "agentType": "manual_validation_of_automated_agent"
+        }
+      ]
+    },
+    {
+      "id": "tin:trial-nct07070089",
+      "kind": "trial",
+      "name": "BosSTENT ImpLant to trEat debilitatiNg Pulse-synchronous Tinnitus",
+      "tldr": "Draft record from a registry feed; summary still to be written.",
+      "asOf": "2026-12-19",
+      "sources": [
+        {
+          "url": "https://clinicaltrials.gov/study/NCT07070089",
+          "label": "Registry entry"
+        }
+      ],
+      "xrefs": [
+        "CLINICALTRIALS:NCT07070089"
+      ],
+      "status": "recruiting",
+      "relations": [
+        {
+          "predicate": "studies_condition",
+          "object": "tin:tinnitus",
+          "knowledgeLevel": "not_provided",
+          "agentType": "manual_validation_of_automated_agent"
+        }
+      ]
+    },
+    {
+      "id": "tin:trial-nct07071480",
+      "kind": "trial",
+      "name": "Noninvasive Therapy for Tinnitus",
+      "tldr": "Draft record from a registry feed; summary still to be written.",
+      "asOf": "2026-12-19",
+      "sources": [
+        {
+          "url": "https://clinicaltrials.gov/study/NCT07071480",
+          "label": "Registry entry"
+        }
+      ],
+      "xrefs": [
+        "CLINICALTRIALS:NCT07071480"
+      ],
+      "status": "recruiting",
+      "relations": [
+        {
+          "predicate": "studies_condition",
+          "object": "tin:tinnitus",
+          "knowledgeLevel": "not_provided",
+          "agentType": "manual_validation_of_automated_agent"
+        }
+      ]
+    },
+    {
+      "id": "tin:trial-nct07092033",
+      "kind": "trial",
+      "name": "Assessment of Customized Bimodal Stimulation for Tinnitus",
+      "tldr": "Draft record from a registry feed; summary still to be written.",
+      "asOf": "2026-12-19",
+      "sources": [
+        {
+          "url": "https://clinicaltrials.gov/study/NCT07092033",
+          "label": "Registry entry"
+        }
+      ],
+      "xrefs": [
+        "CLINICALTRIALS:NCT07092033"
+      ],
+      "status": "completed",
+      "relations": [
+        {
+          "predicate": "studies_condition",
+          "object": "tin:tinnitus",
+          "knowledgeLevel": "not_provided",
+          "agentType": "manual_validation_of_automated_agent"
+        }
+      ]
+    },
+    {
+      "id": "tin:trial-nct07106593",
+      "kind": "trial",
+      "name": "Treatment for PTSD and Tinnitus",
+      "tldr": "Draft record from a registry feed; summary still to be written.",
+      "asOf": "2026-12-19",
+      "sources": [
+        {
+          "url": "https://clinicaltrials.gov/study/NCT07106593",
+          "label": "Registry entry"
+        }
+      ],
+      "xrefs": [
+        "CLINICALTRIALS:NCT07106593"
+      ],
+      "status": "recruiting",
+      "relations": [
+        {
+          "predicate": "studies_condition",
+          "object": "tin:tinnitus",
+          "knowledgeLevel": "not_provided",
+          "agentType": "manual_validation_of_automated_agent"
+        }
+      ]
+    },
+    {
+      "id": "tin:trial-nct07158034",
+      "kind": "trial",
+      "name": "Investigating EEG as a Biomarker for Tinnitus Improvement After Bimodal Stimulation",
+      "tldr": "Draft record from a registry feed; summary still to be written.",
+      "asOf": "2026-12-19",
+      "sources": [
+        {
+          "url": "https://clinicaltrials.gov/study/NCT07158034",
+          "label": "Registry entry"
+        }
+      ],
+      "xrefs": [
+        "CLINICALTRIALS:NCT07158034"
+      ],
+      "status": "active_not_recruiting",
+      "relations": [
+        {
+          "predicate": "studies_condition",
+          "object": "tin:tinnitus",
+          "knowledgeLevel": "not_provided",
+          "agentType": "manual_validation_of_automated_agent"
+        }
+      ]
+    },
+    {
+      "id": "tin:trial-nct07190482",
+      "kind": "trial",
+      "name": "Treatment of Tinnitus With Olanzapine",
+      "tldr": "Draft record from a registry feed; summary still to be written.",
+      "asOf": "2026-12-19",
+      "sources": [
+        {
+          "url": "https://clinicaltrials.gov/study/NCT07190482",
+          "label": "Registry entry"
+        }
+      ],
+      "xrefs": [
+        "CLINICALTRIALS:NCT07190482"
+      ],
+      "status": "completed",
+      "relations": [
+        {
+          "predicate": "studies_condition",
+          "object": "tin:tinnitus",
+          "knowledgeLevel": "not_provided",
+          "agentType": "manual_validation_of_automated_agent"
+        }
+      ]
+    },
+    {
+      "id": "tin:trial-nct07211711",
+      "kind": "trial",
+      "name": "Treatment of Temporomandibular Joint Disorders With a Stabilizing Occlusal Splint in Somatosensory Tinnitus",
+      "tldr": "Draft record from a registry feed; summary still to be written.",
+      "asOf": "2026-12-19",
+      "sources": [
+        {
+          "url": "https://clinicaltrials.gov/study/NCT07211711",
+          "label": "Registry entry"
+        }
+      ],
+      "xrefs": [
+        "CLINICALTRIALS:NCT07211711"
+      ],
+      "status": "completed",
+      "relations": [
+        {
+          "predicate": "studies_condition",
+          "object": "tin:tinnitus",
+          "knowledgeLevel": "not_provided",
+          "agentType": "manual_validation_of_automated_agent"
+        }
+      ]
+    },
+    {
+      "id": "tin:trial-nct07393880",
+      "kind": "trial",
+      "name": "Bimodal Electrical-Sound Stimulation and Auditory Training for Chronic Tonal Tinnitus",
+      "tldr": "Draft record from a registry feed; summary still to be written.",
+      "asOf": "2026-12-19",
+      "sources": [
+        {
+          "url": "https://clinicaltrials.gov/study/NCT07393880",
+          "label": "Registry entry"
+        }
+      ],
+      "xrefs": [
+        "CLINICALTRIALS:NCT07393880"
+      ],
+      "status": "recruiting",
+      "relations": [
+        {
+          "predicate": "studies_condition",
+          "object": "tin:tinnitus",
+          "knowledgeLevel": "not_provided",
+          "agentType": "manual_validation_of_automated_agent"
+        }
+      ]
+    },
+    {
+      "id": "tin:trial-nct07515482",
+      "kind": "trial",
+      "name": "Manual Acupuncture for Acute Primary Tinnitus",
+      "tldr": "Draft record from a registry feed; summary still to be written.",
+      "asOf": "2026-12-19",
+      "sources": [
+        {
+          "url": "https://clinicaltrials.gov/study/NCT07515482",
+          "label": "Registry entry"
+        }
+      ],
+      "xrefs": [
+        "CLINICALTRIALS:NCT07515482"
+      ],
+      "status": "recruiting",
+      "relations": [
+        {
+          "predicate": "studies_condition",
+          "object": "tin:tinnitus",
+          "knowledgeLevel": "not_provided",
+          "agentType": "manual_validation_of_automated_agent"
+        }
+      ]
+    },
+    {
+      "id": "tin:trial-nct07631403",
+      "kind": "trial",
+      "name": "CBT, Breathing Exercises, and Psychoeducation on Tinnitus-Related Distress",
+      "tldr": "Draft record from a registry feed; summary still to be written.",
+      "asOf": "2026-12-19",
+      "sources": [
+        {
+          "url": "https://clinicaltrials.gov/study/NCT07631403",
+          "label": "Registry entry"
+        }
+      ],
+      "xrefs": [
+        "CLINICALTRIALS:NCT07631403"
+      ],
+      "status": "completed",
+      "relations": [
+        {
+          "predicate": "studies_condition",
+          "object": "tin:tinnitus",
+          "knowledgeLevel": "not_provided",
+          "agentType": "manual_validation_of_automated_agent"
+        }
+      ]
+    },
+    {
+      "id": "tin:trial-nct07637708",
+      "kind": "trial",
+      "name": "Personalized Music-Embedded Sound Therapy Based on Gating Modulation and Neural Decoupling Reduces Tinnitus Severity",
+      "tldr": "Draft record from a registry feed; summary still to be written.",
+      "asOf": "2026-12-19",
+      "sources": [
+        {
+          "url": "https://clinicaltrials.gov/study/NCT07637708",
+          "label": "Registry entry"
+        }
+      ],
+      "xrefs": [
+        "CLINICALTRIALS:NCT07637708"
+      ],
+      "status": "completed",
+      "relations": [
+        {
+          "predicate": "studies_condition",
+          "object": "tin:tinnitus",
+          "knowledgeLevel": "not_provided",
+          "agentType": "manual_validation_of_automated_agent"
+        }
+      ]
+    },
+    {
+      "id": "tin:trial-nct07648615",
+      "kind": "trial",
+      "name": "Efficacy of a Tinnitus Implant for People With Severe Tinnitus Without Damaging the Acoustic Hearing.",
+      "tldr": "Draft record from a registry feed; summary still to be written.",
+      "asOf": "2026-12-19",
+      "sources": [
+        {
+          "url": "https://clinicaltrials.gov/study/NCT07648615",
+          "label": "Registry entry"
+        }
+      ],
+      "xrefs": [
+        "CLINICALTRIALS:NCT07648615"
+      ],
+      "status": "not_yet_recruiting",
+      "relations": [
+        {
+          "predicate": "studies_condition",
+          "object": "tin:tinnitus",
+          "knowledgeLevel": "not_provided",
+          "agentType": "manual_validation_of_automated_agent"
+        }
+      ]
+    },
+    {
+      "id": "tin:trial-nct07655440",
+      "kind": "trial",
+      "name": "Comparing Migraine Preventive Therapies vs. Anti-CGRP Therapies for Tinnitus in Patients With Migraine (COMPACT-PM)",
+      "tldr": "Draft record from a registry feed; summary still to be written.",
+      "asOf": "2026-12-19",
+      "sources": [
+        {
+          "url": "https://clinicaltrials.gov/study/NCT07655440",
+          "label": "Registry entry"
+        }
+      ],
+      "xrefs": [
+        "CLINICALTRIALS:NCT07655440"
+      ],
+      "status": "not_yet_recruiting",
+      "relations": [
+        {
+          "predicate": "studies_condition",
+          "object": "tin:tinnitus",
+          "knowledgeLevel": "not_provided",
+          "agentType": "manual_validation_of_automated_agent"
+        }
+      ]
+    },
+    {
+      "id": "tin:trial-nct07665385",
+      "kind": "trial",
+      "name": "Trial of Management of Chronic Tinnitus by Sound Therapy and Cognitive Behavioral Therapy",
+      "tldr": "Draft record from a registry feed; summary still to be written.",
+      "asOf": "2026-12-19",
+      "sources": [
+        {
+          "url": "https://clinicaltrials.gov/study/NCT07665385",
+          "label": "Registry entry"
+        }
+      ],
+      "xrefs": [
+        "CLINICALTRIALS:NCT07665385"
+      ],
+      "status": "not_yet_recruiting",
+      "relations": [
+        {
+          "predicate": "studies_condition",
+          "object": "tin:tinnitus",
+          "knowledgeLevel": "not_provided",
+          "agentType": "manual_validation_of_automated_agent"
+        }
+      ]
+    },
+    {
+      "id": "tin:trial-nct07685171",
+      "kind": "trial",
+      "name": "Wet Cupping Therapy as an Integrative Medicine Treatment for Subjective Tinnitus",
+      "tldr": "Draft record from a registry feed; summary still to be written.",
+      "asOf": "2026-12-19",
+      "sources": [
+        {
+          "url": "https://clinicaltrials.gov/study/NCT07685171",
+          "label": "Registry entry"
+        }
+      ],
+      "xrefs": [
+        "CLINICALTRIALS:NCT07685171"
+      ],
+      "status": "not_yet_recruiting",
+      "relations": [
+        {
+          "predicate": "studies_condition",
+          "object": "tin:tinnitus",
+          "knowledgeLevel": "not_provided",
+          "agentType": "manual_validation_of_automated_agent"
+        }
+      ]
+    },
+    {
+      "id": "tin:trial-nct07700069",
+      "kind": "trial",
+      "name": "Acupuncture Versus Sham Acupuncture for Tinnitus",
+      "tldr": "Draft record from a registry feed; summary still to be written.",
+      "asOf": "2026-12-19",
+      "sources": [
+        {
+          "url": "https://clinicaltrials.gov/study/NCT07700069",
+          "label": "Registry entry"
+        }
+      ],
+      "xrefs": [
+        "CLINICALTRIALS:NCT07700069"
+      ],
+      "status": "not_yet_recruiting",
+      "relations": [
+        {
+          "predicate": "studies_condition",
+          "object": "tin:tinnitus",
+          "knowledgeLevel": "not_provided",
+          "agentType": "manual_validation_of_automated_agent"
+        }
+      ]
     }
   ]
 }

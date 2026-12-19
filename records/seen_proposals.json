@@ -1,0 +1,234 @@
+[
+  {
+    "key": "review_paper:doi:10.1016/j.otc.2026.08.005",
+    "reviewed": "2026-12-19"
+  },
+  {
+    "key": "review_paper:doi:10.21053/ceo.2026-00130",
+    "reviewed": "2026-12-19"
+  },
+  {
+    "key": "review_paper:doi:10.1002/ohn.70417",
+    "reviewed": "2026-12-19"
+  },
+  {
+    "key": "review_paper:doi:10.1016/j.ejrad.2026.113299",
+    "reviewed": "2026-12-19"
+  },
+  {
+    "key": "review_paper:doi:10.1002/ohn.70418",
+    "reviewed": "2026-12-19"
+  },
+  {
+    "key": "review_paper:doi:10.1002/ohn.70419",
+    "reviewed": "2026-12-19"
+  },
+  {
+    "key": "review_paper:doi:10.1590/2317-1782/e20250182pt",
+    "reviewed": "2026-12-19"
+  },
+  {
+    "key": "new_record:device:k133308",
+    "reviewed": "2026-12-19"
+  },
+  {
+    "key": "new_record:device:k140845",
+    "reviewed": "2026-12-19"
+  },
+  {
+    "key": "new_record:device:k150065",
+    "reviewed": "2026-12-19"
+  },
+  {
+    "key": "new_record:device:k151558",
+    "reviewed": "2026-12-19"
+  },
+  {
+    "key": "new_record:device:k161331",
+    "reviewed": "2026-12-19"
+  },
+  {
+    "key": "new_record:device:k161562",
+    "reviewed": "2026-12-19"
+  },
+  {
+    "key": "new_record:device:k163094",
+    "reviewed": "2026-12-19"
+  },
+  {
+    "key": "new_record:device:k171243",
+    "reviewed": "2026-12-19"
+  },
+  {
+    "key": "new_record:device:k193303",
+    "reviewed": "2026-12-19"
+  },
+  {
+    "key": "new_record:device:k201370",
+    "reviewed": "2026-12-19"
+  },
+  {
+    "key": "new_record:device:k260413",
+    "reviewed": "2026-12-19"
+  },
+  {
+    "key": "new_record:device:k260614",
+    "reviewed": "2026-12-19"
+  },
+  {
+    "key": "review_paper:doi:10.1016/j.heares.2026.109770",
+    "reviewed": "2026-12-19"
+  },
+  {
+    "key": "review_paper:doi:10.3174/ajnr.a9451",
+    "reviewed": "2026-12-19"
+  },
+  {
+    "key": "review_paper:doi:10.1007/s00405-026-10445-z",
+    "reviewed": "2026-12-19"
+  },
+  {
+    "key": "review_paper:doi:10.1007/s00405-026-10713-y",
+    "reviewed": "2026-12-19"
+  },
+  {
+    "key": "review_paper:doi:10.3389/fneur.2026.1920000",
+    "reviewed": "2026-12-19"
+  },
+  {
+    "key": "review_paper:doi:10.1007/s00405-026-10541-0",
+    "reviewed": "2026-12-19"
+  },
+  {
+    "key": "review_paper:doi:10.1044/2026_jslhr-26-00341",
+    "reviewed": "2026-12-19"
+  },
+  {
+    "key": "review_paper:doi:10.1590/2317-1782/e20250343pt",
+    "reviewed": "2026-12-19"
+  },
+  {
+    "key": "review_paper:doi:10.1016/j.amjoto.2026.104957",
+    "reviewed": "2026-12-19"
+  },
+  {
+    "key": "review_paper:doi:10.1097/mao.0000000000005016",
+    "reviewed": "2026-12-19"
+  },
+  {
+    "key": "new_record:trial:clinicaltrials:nct02615600",
+    "reviewed": "2026-12-19"
+  },
+  {
+    "key": "new_record:trial:clinicaltrials:nct03511807",
+    "reviewed": "2026-12-19"
+  },
+  {
+    "key": "new_record:trial:clinicaltrials:nct04066348",
+    "reviewed": "2026-12-19"
+  },
+  {
+    "key": "new_record:trial:clinicaltrials:nct04661995",
+    "reviewed": "2026-12-19"
+  },
+  {
+    "key": "new_record:trial:clinicaltrials:nct05245318",
+    "reviewed": "2026-12-19"
+  },
+  {
+    "key": "new_record:trial:clinicaltrials:nct05434637",
+    "reviewed": "2026-12-19"
+  },
+  {
+    "key": "new_record:trial:clinicaltrials:nct05650645",
+    "reviewed": "2026-12-19"
+  },
+  {
+    "key": "new_record:trial:clinicaltrials:nct05946577",
+    "reviewed": "2026-12-19"
+  },
+  {
+    "key": "new_record:trial:clinicaltrials:nct05963542",
+    "reviewed": "2026-12-19"
+  },
+  {
+    "key": "new_record:trial:clinicaltrials:nct06641999",
+    "reviewed": "2026-12-19"
+  },
+  {
+    "key": "new_record:trial:clinicaltrials:nct06646302",
+    "reviewed": "2026-12-19"
+  },
+  {
+    "key": "new_record:trial:clinicaltrials:nct06782308",
+    "reviewed": "2026-12-19"
+  },
+  {
+    "key": "new_record:trial:clinicaltrials:nct07017998",
+    "reviewed": "2026-12-19"
+  },
+  {
+    "key": "new_record:trial:clinicaltrials:nct07070089",
+    "reviewed": "2026-12-19"
+  },
+  {
+    "key": "new_record:trial:clinicaltrials:nct07071480",
+    "reviewed": "2026-12-19"
+  },
+  {
+    "key": "new_record:trial:clinicaltrials:nct07092033",
+    "reviewed": "2026-12-19"
+  },
+  {
+    "key": "new_record:trial:clinicaltrials:nct07106593",
+    "reviewed": "2026-12-19"
+  },
+  {
+    "key": "new_record:trial:clinicaltrials:nct07158034",
+    "reviewed": "2026-12-19"
+  },
+  {
+    "key": "new_record:trial:clinicaltrials:nct07190482",
+    "reviewed": "2026-12-19"
+  },
+  {
+    "key": "new_record:trial:clinicaltrials:nct07211711",
+    "reviewed": "2026-12-19"
+  },
+  {
+    "key": "new_record:trial:clinicaltrials:nct07393880",
+    "reviewed": "2026-12-19"
+  },
+  {
+    "key": "new_record:trial:clinicaltrials:nct07515482",
+    "reviewed": "2026-12-19"
+  },
+  {
+    "key": "new_record:trial:clinicaltrials:nct07631403",
+    "reviewed": "2026-12-19"
+  },
+  {
+    "key": "new_record:trial:clinicaltrials:nct07637708",
+    "reviewed": "2026-12-19"
+  },
+  {
+    "key": "new_record:trial:clinicaltrials:nct07648615",
+    "reviewed": "2026-12-19"
+  },
+  {
+    "key": "new_record:trial:clinicaltrials:nct07655440",
+    "reviewed": "2026-12-19"
+  },
+  {
+    "key": "new_record:trial:clinicaltrials:nct07665385",
+    "reviewed": "2026-12-19"
+  },
+  {
+    "key": "new_record:trial:clinicaltrials:nct07685171",
+    "reviewed": "2026-12-19"
+  },
+  {
+    "key": "new_record:trial:clinicaltrials:nct07700069",
+    "reviewed": "2026-12-19"
+  }
+]
