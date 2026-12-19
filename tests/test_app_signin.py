@@ -71,3 +71,18 @@ def test_every_automation_signs_in_as_the_app():
         steps = [s for j in wf["jobs"].values() for s in j.get("steps", [])]
         assert any(s.get("id") == "app" for s in steps), name
         assert "steps.app.outputs.token ||" in text, name
+
+
+def test_review_text_fits_githubs_limit_requested_first():
+    from kgkit import proposals as P
+    def item(i, req, score):
+        return {"type": "review_paper", "claim": f"Paper {i} " + "x" * 400, "confidence": "low", "origin": "pubmed",
+                "why": "w", "evidence": "e", "source": f"https://doi.org/10.1/{i}", "wrong_if": "w",
+                "apply": {"cite": f"doi:10.1/{i}"}, "requested": req, "screen": {"score": score, "recommendation": "tick", "reason": "r", "pre_ticked": req}}
+    props = [item(i, i % 3 == 0, i / 1000) for i in range(300)]
+    kept, held = P.fit_review(props, limit=60000)
+    assert held and len(P.to_markdown(kept)) <= 60000 and len(kept) + len(held) == 300
+    if any(not p.get("requested") for p in kept):          # requested items are kept before any other
+        assert not any(p.get("requested") for p in held)
+    small = props[:3]
+    assert P.fit_review(small) == (small, [])
