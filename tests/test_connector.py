@@ -102,14 +102,17 @@ def test_tools_answer_from_the_published_records(site):
     records = json.loads((site / "public" / "api" / "v1" / "records.json").read_text())["records"]
     first = records[0]
     kind = first["kind"]
-    word = first["name"]   # the whole name: a single word can be shared by more records than the result limit
+    # Search for the record with the longest name, by its whole name: short names ("Tinnitus") appear in more records
+    # than the result limit once the atlas grows.
+    target = max(records, key=lambda r: len(r["name"]))
+    word = target["name"]
     secs, kinds, found, filtered, full, rel, bad = run(site, [
-        tool("list_sections", {}), tool("list_kinds", {}), tool("search_records", {"query": word, "limit": 5}),
+        tool("list_sections", {}), tool("list_kinds", {}), tool("search_records", {"query": word, "limit": 50}),
         tool("filter_records", {"where": {"kind": "=" + kind}}), tool("get_record", {"id": first["id"]}),
         tool("related_records", {"id": first["id"]}), tool("get_record", {"id": "nope:none"})])
     assert text(secs)["result"][0]["records"] == len(records)
     assert sum(text(kinds)["result"].values()) == len(records)
-    assert any(r["id"] == first["id"] for r in text(found)["result"])
+    assert any(r["id"] == target["id"] for r in text(found)["result"])
     f = text(filtered)["result"]
     assert f["total"] == sum(1 for r in records if r["kind"] == kind) and f["records"][0]["matched"]["kind"] == [kind]
     assert text(full)["result"]["id"] == first["id"] and text(full)["attribution"]
