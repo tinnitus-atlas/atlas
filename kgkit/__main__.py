@@ -140,7 +140,8 @@ def main(argv: list[str] | None = None) -> int:
             from .decisions import load_history, load_parked
             req_file = reports / "requested.json"   # written by run_nightly.sh from the suggestions archive
             try:
-                req = json.loads(req_file.read_text()).get("requested") or [] if req_file.exists() else []
+                data = json.loads(req_file.read_text()) if req_file.exists() else {}
+                req = (data.get("requested") or []) + (data.get("carried") or [])   # carried: offered again, not ticked
             except (OSError, ValueError):
                 req = []
             from .duplicates import load_inputs   # written by tools/suggestions_archive.sh requested

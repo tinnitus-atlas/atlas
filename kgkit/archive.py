@@ -10,7 +10,8 @@ section's decision history (records/decisions.jsonl) each time the archive is up
 Requests: suggestions/requests.json, {"requests": [{"key", "section", "requested"}]}, written by the editor's
 Approve drafts screen ("All suggestions" > Approve). The next run of that section includes every requested suggestion,
 ticked, even if it was declined before or the sources no longer list it; a request ends once a later review decides
-the suggestion again.
+the suggestion again. Suggestions never decided ("waiting") are written beside them as "carried": the next reviews offer
+them again, not ticked, so nothing found is left unseen.
 
 Command line (used by run_nightly.sh and run_backfill.sh; standard library only):
   python3 -m kgkit.archive add --dir <suggestions checkout> --section <id> --proposals reports/proposals.json
@@ -116,6 +117,17 @@ def requested(root: Path, section: str, decisions: dict[str, dict]) -> list[dict
     return out
 
 
+def carried(root: Path, section: str, decisions: dict[str, dict]) -> list[dict]:
+    """The section's suggestions never decided and not requested: offered again in the next reviews, not ticked."""
+    taken = {r["key"] for r in read_requests(root) if (r.get("section") or "main") == section}
+    out = []
+    for e in read_jsonl(section_file(root, section)):
+        k = e.get("key")
+        if k and e.get("status") == "waiting" and k not in decisions and k not in taken and e.get("proposal"):
+            out.append(dict(e["proposal"], carried=True))
+    return out
+
+
 def known(root: Path, section: str, decisions: dict[str, dict]) -> list[dict]:
     """Every archived suggestion with its status and latest decision, for the repeat check (kgkit/duplicates.py)."""
     out = []
@@ -153,9 +165,10 @@ def main(argv: list[str] | None = None) -> int:
     if a.action == "known":
         return 0
     got = requested(root, section, decisions)
+    back = carried(root, section, decisions)
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
-    Path(a.out).write_text(json.dumps({"requested": got}, ensure_ascii=False), encoding="utf-8")
-    print(f"Requested from the archive: {len(got)} for {section}")
+    Path(a.out).write_text(json.dumps({"requested": got, "carried": back}, ensure_ascii=False), encoding="utf-8")
+    print(f"Requested from the archive: {len(got)} for {section}; offered again: {len(back)}")
     return 0
 
 
