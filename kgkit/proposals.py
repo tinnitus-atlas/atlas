@@ -236,12 +236,18 @@ def run(records: list[dict], cfg: dict, reports_dir, seen: set[str] | None = Non
     # Requested from the suggestions archive (Approve drafts > All suggestions): always included, even if declined
     # before or no longer listed by the sources, and ticked (kgkit/archive.py).
     from .decisions import key_of as decision_key
-    wanted = {decision_key(p): p for p in requested or []}
+    wanted = {decision_key(p): p for p in requested or [] if not p.get("carried")}
     for p in kept:
         if decision_key(p) in wanted:
             p["requested"] = True
     have = {decision_key(p) for p in kept}
     kept += [dict(p, requested=True) for k, p in wanted.items() if k not in have]
+    # Never-decided suggestions from the archive come back as ordinary drafts (not ticked).
+    have = {decision_key(p) for p in kept}
+    for p in requested or []:
+        if p.get("carried") and decision_key(p) not in have:
+            kept.append(dict(p))
+            have.add(decision_key(p))
     props = kept
     order = {"high": 0, "medium": 1, "low": 2}
     props.sort(key=lambda p: (order.get(p["confidence"], 3), p["type"], p["claim"]))

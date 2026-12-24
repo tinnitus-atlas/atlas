@@ -63,7 +63,9 @@ def test_command_line_round_trip(tmp_path):
     assert out.returncode == 0 and "1 new" in out.stdout
     out = subprocess.run(["python3", "-m", "kgkit.archive", "requested", "--dir", str(tmp_path / "arch"), "--section", "main",
                           "--out", str(tmp_path / "req.json")], cwd=ROOT, capture_output=True, text=True)
-    assert out.returncode == 0 and json.loads((tmp_path / "req.json").read_text()) == {"requested": []}
+    got = json.loads((tmp_path / "req.json").read_text())
+    assert out.returncode == 0 and got["requested"] == []
+    assert [p["claim"] for p in got["carried"]] == ["Review new paper 10.1/x"], "never decided: offered again"
 
 
 def test_runs_call_the_archive():
@@ -120,3 +122,22 @@ def test_archive_commits_never_start_a_site_build():
     """The suggestions branch holds no site: every commit to it skips the hosting build."""
     assert '"[CF-Pages-Skip] Suggestions archive' in (ROOT / "tools" / "suggestions_archive.sh").read_text()
     assert '"[CF-Pages-Skip] Request: "' in (ROOT / "site" / "admin" / "review" / "review.js").read_text()
+
+
+def test_never_decided_suggestions_come_back_unticked(tmp_path):
+    a, b, c = paper("10.1/wait"), paper("10.1/decided"), paper("10.1/asked")
+    archive.add(tmp_path, "main", [a, b, c], {}, "2026-11-01")
+    (tmp_path / "suggestions" / "requests.json").write_text(json.dumps(
+        {"requests": [{"key": key_of(c), "section": "main", "requested": "2026-12-05"}]}))
+    dec = {key_of(b): {"decision": "skipped", "date": "2026-11-10"}}
+    got = archive.requested(tmp_path, "main", dec) + archive.carried(tmp_path, "main", dec)
+    by = {p["claim"]: p for p in got}
+    assert by[c["claim"]].get("requested") is True and not by[c["claim"]].get("carried")
+    assert by[a["claim"]].get("carried") is True and not by[a["claim"]].get("requested")
+    assert b["claim"] not in by, "a decided suggestion is not offered again"
+    (tmp_path / "feeds.json").write_text(json.dumps({"check": "feeds", "trials": [], "papers": [], "devices": []}))
+    (tmp_path / "factcheck.json").write_text(json.dumps({"check": "factcheck", "findings": []}))
+    rep = proposals.run([], {"site": {"subject": "x"}}, tmp_path, seen=set(), requested=got)
+    props = {p["claim"]: p for p in rep["proposals"]}
+    assert props[a["claim"]]["screen"].get("pre_ticked") is not True and not props[a["claim"]].get("requested")
+    assert props[c["claim"]]["screen"]["pre_ticked"] is True
