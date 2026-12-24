@@ -122,7 +122,9 @@ def test_tools_answer_from_the_published_records(site):
 
 def test_routes_keep_static_files_free(site):
     routes = json.loads((site / "public" / "_routes.json").read_text())
-    assert routes == {"version": 1, "include": ["/mcp", "/mcp/*"], "exclude": []}
+    # Functions run only for the connector and paid access; every static page and data file is served as a file.
+    assert routes == {"version": 1, "include": ["/mcp", "/mcp/*", "/api/v2/*", "/keys/checkout", "/keys/done", "/keys/webhook"],
+                      "exclude": []}
 
 
 def test_new_sites_start_without_keys():
