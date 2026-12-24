@@ -141,6 +141,16 @@ site:
   licence_commercial: Commercial use (for example in a product or a paid service) needs a separate licence. Ask at
   test_site: true                         # hides the site from search engines and labels it unreviewed; set false at launch
   licence_code: MIT
+  paid_api:                               # paid access at /keys/ (keyed API, /api/v2/); prices are set in Stripe, not here
+    plans:
+      - id: researcher
+        name: Researcher
+        daily_requests: 1000
+        description: For a researcher, clinician or small tool querying the atlas.
+      - id: commercial
+        name: Commercial
+        daily_requests: 20000
+        description: For a product or paid service built on the atlas, including use of the data in it.
   licence_decided: true                   # chosen 25 Nov (launch check blocks while false)
   subject: tinnitus and related conditions
   clinical_review: false                  # true once a named clinician reviews records; until then the launched site says "Pilot"

@@ -95,7 +95,8 @@ ANALYTICS_CONNECT = "https://cloudflareinsights.com"
 
 
 # Hosted AI connector (functions/mcp/): only these addresses run code; everything else stays a free static file.
-ROUTES = json.dumps({"version": 1, "include": ["/mcp", "/mcp/*"], "exclude": []})
+ROUTES = json.dumps({"version": 1, "include": ["/mcp", "/mcp/*", "/api/v2/*", "/keys/checkout", "/keys/done", "/keys/webhook"],
+                     "exclude": []})
 
 
 def security_headers(analytics: bool = False) -> str:
@@ -111,7 +112,11 @@ def security_headers(analytics: bool = False) -> str:
 
 
 SECURITY_HEADERS = security_headers()
-CORS = "/api/*\n  Access-Control-Allow-Origin: *\n/context/*\n  Access-Control-Allow-Origin: *\n"
+CORS = ("/api/*\n  Access-Control-Allow-Origin: *\n/context/*\n  Access-Control-Allow-Origin: *\n"
+        # The paid access page posts its plan form to /keys/checkout, which sends the buyer on to Stripe's payment page.
+        "/keys/\n  ! Content-Security-Policy\n  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; "
+        "img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; "
+        "form-action 'self' https://checkout.stripe.com; object-src 'none'\n")
 # The editor page (/admin/) loads the pinned Sveltia CMS script from unpkg and talks to GitHub from the browser, so it
 # gets its own policy; this rule comes after /* so its "!" removes the site-wide policy first.
 # Fonts: the pinned editor (0.173.0) loads its icon font and UI fonts from Google Fonts (newer versions use jsDelivr);
@@ -197,6 +202,7 @@ class Site:
                   + '<meta name="twitter:card" content="summary">')
         beacon = (f'<script defer src="{ANALYTICS_SCRIPT}/beacon.min.js" data-cf-beacon=\'{{"token": "{e(self.analytics)}"}}\'></script>'
                   if self.analytics else "")
+        paid_link = '<a href="/keys/">Paid access</a>' if (self.s.get("paid_api") or {}).get("plans") else ""
         return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}{' · ' + e(t) if title != t else ''}</title><meta name="description" content="{e(desc)}">
@@ -210,7 +216,7 @@ class Site:
 <p>Data: {e(self.s.get('licence_data', ''))}. Code: {e(self.s.get('licence_code', ''))}. Built {e(self.today)}.</p></div>
 <nav class="foot-col" aria-label="This atlas"><h2>This atlas</h2><a href="/about/">Method and licence</a><a href="/changes/">Recent changes</a><a href="/digest/">Weekly digest</a><a href="/gaps/">What's missing</a></nav>
 <nav class="foot-col" aria-label="Help"><h2>Help</h2><a href="/corrections/">Report an error</a><a href="/suggest/">Suggest an edit</a><a href="/disclaimer/">Disclaimer</a><a href="/privacy/">Privacy</a></nav>
-<nav class="foot-col" aria-label="Data"><h2>Data</h2><a href="/api/">API guide</a><a href="/llms.txt">For AI tools</a><a href="/schema/">Data dictionary</a><a href="/data-sources/">Data sources</a><a href="/freshness/">Re-check dates</a></nav>
+<nav class="foot-col" aria-label="Data"><h2>Data</h2><a href="/api/">API guide</a>{paid_link}<a href="/llms.txt">For AI tools</a><a href="/schema/">Data dictionary</a><a href="/data-sources/">Data sources</a><a href="/freshness/">Re-check dates</a></nav>
 </div></footer>
 <script src="/assets/app.js" defer></script>{beacon}</body></html>
 """
@@ -635,6 +641,42 @@ class Site:
                 f"page under <code>/context/</code>. A connector for AI tools (MCP) is in the repository's <code>mcp</code> folder.</p>"
                 f'<p class="meta">Machine-readable description: <a href="/api/v1/openapi.json">/api/v1/openapi.json</a>.</p>')
         (out / "api" / "index.html").write_text(self.page("API", body, f"Free data files from {title}", path="/api/"), encoding="utf-8")
+        self.paid_pages(out, api)
+
+    def paid_pages(self, out: Path, api: Path) -> None:
+        """Paid access (keyed API): /api/plans.json for the server side and the /keys/ page. Prices live in Stripe."""
+        paid = self.s.get("paid_api") or {}
+        plans = [{"id": str(p["id"]), "name": str(p.get("name") or p["id"]), "daily_requests": int(p.get("daily_requests") or 0),
+                  "description": str(p.get("description") or "")} for p in paid.get("plans") or [] if p.get("id")]
+        (api.parent / "plans.json").write_text(json.dumps({"plans": plans}, ensure_ascii=False, indent=1), encoding="utf-8")
+        if not plans:
+            return
+        title = self.s.get("title", "")
+        cards = "".join(
+            f'<li><h2>{e(p_["name"])}</h2><p>{e(p_["description"])}</p><p class="meta">Up to {p_["daily_requests"]:,} requests a day. '
+            f'Price shown at checkout.</p><form method="post" action="/keys/checkout"><input type="hidden" name="plan" value="{e(p_["id"])}">'
+            f'<button type="submit">Get a {e(p_["name"])} key</button></form></li>' for p_ in plans)
+        tools = ("search_records", "filter_records", "get_record", "related_records", "find_paths", "shared_links", "neighbourhood",
+                 "list_sections", "list_kinds")
+        body = (f'<h1>Paid access</h1><p class="lede">Query {e(title)} from your own app or service with a key: search, filters on any '
+                f'field and links between records, answered from the published, approved data.</p>'
+                f'<ul class="topic-list">{cards}</ul>'
+                '<h2>What a key includes</h2><ul><li>The query API at <code>/api/v2/</code>, with the daily limit of your plan.</li>'
+                f'<li>Use of the data in a product or paid service while the key is active ({e(self.s.get("licence_data", ""))} '
+                'covers everything else).</li><li>Cancel any time; the key stops working at the end of the paid period.</li></ul>'
+                '<h2>How to use it</h2><p>Send the key in a header: <code>Authorization: Bearer &lt;key&gt;</code>.</p>'
+                '<div class="table-scroll"><table><thead><tr><th>Address</th><th>What it does</th></tr></thead><tbody>'
+                + "".join(f"<tr><td><code>/api/v2/{t}</code></td><td>{e(d)}</td></tr>" for t, d in (
+                    ("search_records?query=…", "Records whose name or summary matches the words."),
+                    ("filter_records?where.kind==trial", "Records by any field (POST a JSON body for several fields)."),
+                    ("get_record?id=…", "One record in full, with sources and quotes."),
+                    ("related_records?id=…", "Records linked to or from a record."),
+                    ("find_paths?from=…&to=…", "How two records are connected."),
+                    ("usage", "Requests used today and your daily limit.")))
+                + "</tbody></table></div>"
+                f'<p class="meta">Tools: {", ".join(tools)}. The free data files on the <a href="/api/">API page</a> stay free.</p>')
+        (out / "keys").mkdir(parents=True, exist_ok=True)
+        (out / "keys" / "index.html").write_text(self.page("Paid access", body, f"Paid access to {title}", path="/keys/"), encoding="utf-8")
 
     def public_record(self, r: dict) -> dict:
         out = {k: v for k, v in r.items()}

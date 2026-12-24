@@ -322,3 +322,5 @@ export async function onRequest(context, keys = KEYS) {
 }
 
 export const _test = { runTool, valuesAt, sha256, load, reset: () => { cache = null; } };
+// Shared with the keyed API (functions/api/v2/): the same tools over plain HTTP.
+export const engine = { runTool, load, TOOLS };
