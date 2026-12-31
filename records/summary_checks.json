@@ -143,7 +143,7 @@
   "tin:neuromod-devices": {
    "summary_hash": "6b15792fded4c3db",
    "source_hash": "e3b0c44298fc1c14",
-   "checked_on": "2026-11-30",
+   "checked_on": "2026-12-31",
    "model_family": "openai",
    "status": "no_source",
    "claims": []
